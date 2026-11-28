@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// TODO: replace every [bracketed] placeholder with reviewed wording before launch.
+const sections = [
+  ['who', 'Who we are', `[${site.legalName}, registered address, company number. Contact: ${site.email}.]`],
+  ['what', 'What we collect', '[Details from booking and checklist forms, call notes, website analytics.]'],
+  ['why', 'Why we use it', '[Arranging calls, sending what you asked for, improving the site — and the legal basis for each.]'],
+  ['keep', 'How long we keep it', '[Retention periods.]'],
+  ['rights', 'Your rights', '[Access, correction, deletion, objection — and how to ask.]'],
+  ['cookies', 'Cookies', '[Which analytics tool, and how to opt out.]'],
+  ['terms', 'Terms of use', '[Short website terms.]'],
+];
+---
+<Base title="Privacy notice">
+  <section class="container row gap-48" style="padding-top: 72px; padding-bottom: 96px; align-items: flex-start; max-width: 1100px">
+    <nav aria-label="On this page" class="stack gap-8 toc">
+      <span class="muted" style="font-weight: 600">On this page</span>
+      {sections.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}
+    </nav>
+    <article class="stack gap-24" style="flex: 1 1 560px; min-width: 0; font-size: 17px; line-height: 1.7; color: #2A2A40">
+      <div class="stack gap-8">
+        <h1 class="h1" style="font-size: 48px">Privacy notice</h1>
+        <span class="muted" style="font-size: 14px">Last updated [date]</span>
+      </div>
+      {sections.map(([id, t, body]) => (
+        <section id={id} class="stack gap-8"><h2 style="font-size: 24px">{t}</h2><p style="margin: 0">{body}</p></section>
+      ))}
+    </article>
+  </section>
+</Base>
+<style>
+  .toc { flex: 0 1 240px; font-size: 14px; position: sticky; top: 24px; }
+  .toc a { color: var(--ink); }
+  @media (max-width: 860px) { .toc { position: static; } }
+</style>

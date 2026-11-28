@@ -1,0 +1,65 @@
+# DataNinjas website
+
+Static marketing site for dataninjas.co, built with [Astro](https://astro.build). No database, no CMS account, nothing to pay for beyond hosting.
+
+## Run it locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs the finished site to dist/
+```
+
+## Where to edit things
+
+| What | File |
+|---|---|
+| Company details, email, phone, booking link, form endpoint, client names, credentials | `src/data/site.ts` |
+| Founder names, roles, bios, photos, LinkedIn | `src/data/site.ts` (`founders`) |
+| The four offers: copy, prices, deliverables, steps, FAQs | `src/data/offers.ts` |
+| Blog posts | `src/content/insights/*.md` — one Markdown file per post |
+| Case studies | `src/content/case-studies/*.md` — one Markdown file per case study |
+| Privacy notice | `src/pages/privacy.astro` |
+| Colours, fonts, spacing | `src/styles/global.css` (`:root` variables) |
+| Logo | `src/components/Logo.astro` |
+| Photos and logo files | put them in `public/` (e.g. `public/team/chidi.jpg` → `/team/chidi.jpg`) |
+
+To publish a new blog post, copy an existing file in `src/content/insights/`, change the front matter (title, date, topic) and write the text below it. Set `draft: true` to hide a post.
+
+## Booking and forms
+
+- **Booking:** set `bookingUrl` in `src/data/site.ts` to your Calendly or Cal.com link. The booking page then shows that calendar. Until then, it shows a request form.
+- **Forms** (call request and checklist sign‑up): set `formEndpoint` to a Formspree, HubSpot or Netlify Forms endpoint. Until then, forms open the visitor's email app addressed to info@dataninjas.co.
+
+## Deploy
+
+The site is plain static files, so any static host works. Recommended: **Cloudflare Pages** or **Netlify** (both free for commercial sites).
+
+1. Push this folder to a GitHub repo.
+2. In Cloudflare Pages or Netlify, create a new site from that repo.
+3. Build command: `npm run build` · Output directory: `dist`
+4. You get a preview URL. Check it before touching the domain.
+
+Old URLs from the previous site (`/updates`, `/meet-the-team`, `/careers`, `/booking`) redirect to the new pages via `public/_redirects` (Netlify, Cloudflare) or `vercel.json` (Vercel).
+
+## Point dataninjas.co at the new site (GoDaddy)
+
+Do this only after the preview looks right.
+
+1. In the host, add the custom domains `dataninjas.co` and `www.dataninjas.co`. It will show the exact DNS records to create.
+2. In GoDaddy → My Products → DNS for dataninjas.co, replace the existing **A** and **CNAME (www)** records with the ones the host gives you.
+3. **Do not change or delete the MX, TXT (SPF/DKIM/DMARC) or other email records.** Those keep info@dataninjas.co working.
+4. Wait for DNS to update (minutes to a few hours). The host issues the HTTPS certificate automatically.
+
+## Before launch checklist
+
+- [ ] Replace every `[bracketed]` placeholder (search the repo for `[`)
+- [ ] Paste the real text of the three existing articles into `src/content/insights/`
+- [ ] Replace the example case studies with real ones (with client permission)
+- [ ] Confirm permission for each client name in `site.ts`
+- [ ] Add booking link and form endpoint
+- [ ] Final privacy notice wording, reviewed
+- [ ] Add analytics (GA4 or Plausible) to `src/layouts/Base.astro`
+- [ ] Logo SVG and founder photos

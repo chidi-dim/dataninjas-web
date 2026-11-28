@@ -1,0 +1,14 @@
+---
+interface Props { title: string; button?: string; href?: string; dark?: boolean }
+const { title, button = 'Book a free call', href = '/book', dark = false } = Astro.props;
+---
+<section class={dark ? 'dark' : ''}>
+  <div class="container section-sm cta-band">
+    <h2 class="h2 cta-title">{title}</h2>
+    <a href={href} class="btn btn-primary">{button}</a>
+  </div>
+</section>
+<style>
+  .cta-band { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .cta-title { font-size: clamp(26px, 3vw, 36px); max-width: 680px; }
+</style>

@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+const action = site.formEndpoint || `mailto:${site.email}?subject=Fabric%20readiness%20checklist`;
+const method = site.formEndpoint ? 'post' : 'get';
+---
+<div class="signup">
+  <div class="stack gap-8 copy">
+    <h2 class="h3 signup-title">Free: the Fabric readiness checklist</h2>
+    <p class="body">25 questions to answer before you migrate or switch on AI agents. Takes 10 minutes.</p>
+  </div>
+  <form class="signup-form" action={action} method={method}>
+    <input type="hidden" name="form" value="checklist" />
+    <label class="field grow" for="cl-email">Work email
+      <input id="cl-email" class="input" type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+    </label>
+    <button class="btn btn-ink" type="submit">Send me the checklist</button>
+  </form>
+</div>
+<style>
+  .signup { background: var(--sand); border-radius: 20px; padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .copy { flex: 1 1 400px; }
+  .signup-title { font-size: 30px; font-weight: 700; }
+  .signup-form { flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .grow { flex: 1 1 220px; }
+  @media (max-width: 640px) { .signup { padding: 28px 22px; } }
+</style>

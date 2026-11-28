@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import ClientStrip from '../components/ClientStrip.astro';
+import ChecklistSignup from '../components/ChecklistSignup.astro';
+import { offers } from '../data/offers';
+import { site, founders } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const cases = (await getCollection('case-studies', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+const testimonial = (await getCollection('case-studies')).find((c) => c.data.quote && c.data.service === 'ai')?.data.quote;
+---
+<Base title="DataNinjas">
+  <!-- HERO -->
+  <section class="container hero">
+    <div class="stack gap-20 hero-copy">
+      <p class="eyebrow">~/ data consultancy · Microsoft Fabric specialists</p>
+      <h1 class="h1">Get your data where it needs to be. Then let your people ask it questions.</h1>
+      <p class="lede">We migrate, model and govern data on any platform — and we specialize in Microsoft Fabric, Power BI and Purview, including AI data agents that answer questions in plain English instead of waiting for a report.</p>
+      <div class="row gap-12">
+        <a href="/book" class="btn btn-primary">Book a free 30‑min call</a>
+        <a href="/services" class="btn btn-outline">See fixed‑price offers</a>
+      </div>
+      <div class="row gap-8">
+        {site.credentials.map((c) => <span class="badge">{c}</span>)}
+      </div>
+    </div>
+    <div class="chat" aria-label="Illustrative example of a data agent conversation">
+      <div class="chat-head"><span>Sales data agent</span><span class="chat-sub">on Microsoft Fabric</span></div>
+      <div class="chat-body">
+        <p class="bubble-q">Which regions missed target last quarter, and why?</p>
+        <div class="bubble-a">
+          <p>Two regions came in under target. Both were hit by lower repeat orders.</p>
+          <table>
+            <thead><tr><th scope="col">Region</th><th scope="col">vs target</th></tr></thead>
+            <tbody><tr><td>Region A</td><td class="neg">below</td></tr><tr><td>Region B</td><td class="neg">below</td></tr></tbody>
+          </table>
+          <p class="src">Source: Sales semantic model · governed by Purview</p>
+        </div>
+        <p class="illus">Illustrative example</p>
+      </div>
+    </div>
+  </section>
+
+  <ClientStrip />
+
+  <!-- WHY NOW -->
+  <section class="container section stack gap-32">
+    <div class="stack gap-12" style="max-width: 700px">
+      <p class="eyebrow">~/ why now</p>
+      <h2 class="h2">Three reasons data is on your agenda this year.</h2>
+    </div>
+    <div class="grid" style="--min: 280px">
+      <div class="why"><h3 class="h3">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends — without paying more.</p></div>
+      <div class="why"><h3 class="h3">AI needs a clean data foundation</h3><p class="body">Copilot and AI agents are only as good as the data behind them. Fabric and OneLake give them one trusted source.</p></div>
+      <div class="why"><h3 class="h3">Governance can't be an afterthought</h3><p class="body">Before anyone chats with company data, Purview classifies and protects what's sensitive. We set that up first.</p></div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="container stack gap-32" style="padding-bottom: 96px">
+    <div class="stack gap-12" style="max-width: 700px">
+      <p class="eyebrow">~/ fixed‑price offers</p>
+      <h2 class="h2">Clear scope. Clear price. Start in weeks.</h2>
+    </div>
+    <div class="grid">
+      {offers.map((o) => (
+        <a href={`/services/${o.slug}`} class:list={['card', 'offer', { 'card-dark': o.featured }]}>
+          <span class="tag">{o.tag}</span>
+          <h3 class="h3">{o.title}</h3>
+          <p class="body">{o.summary}</p>
+          <span class="price">{o.price}</span>
+          <span class="link">{o.cta} →</span>
+        </a>
+      ))}
+    </div>
+    <p class="body muted">Also: Power BI dashboards, analytics, data governance and platform health checks — on Fabric or any platform. <a href="/services" class="link">See all services</a>.</p>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="band">
+    <div class="container section stack gap-32">
+      <div class="row gap-16" style="justify-content: space-between; align-items: flex-end">
+        <div class="stack gap-12"><p class="eyebrow">~/ case studies</p><h2 class="h2">Data platforms we've built.</h2></div>
+        <a href="/case-studies" class="link">All case studies →</a>
+      </div>
+      <div class="grid" style="--min: 320px">
+        {cases.map((c) => (
+          <a href={`/case-studies/${c.id}`} class="card case">
+            <span class="meta">{c.data.sector} · {c.data.serviceLabel}</span>
+            <span class="big-number" style="font-size: 40px">{c.data.result}</span>
+            <p class="body" style="font-size: 16px">{c.data.summary}</p>
+            <span class="link">Read the case study →</span>
+          </a>
+        ))}
+        {testimonial && (
+          <figure class="card card-dark quote">
+            <span aria-hidden="true" class="qmark">“</span>
+            <blockquote>{testimonial.text}</blockquote>
+            <figcaption><strong>{testimonial.name}</strong><span>{testimonial.role}</span></figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="container section row gap-48" style="align-items: flex-start">
+    <div class="stack gap-16" style="flex: 1 1 360px">
+      <p class="eyebrow">~/ who you work with</p>
+      <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">Senior people on every project. No hand‑offs to juniors.</h2>
+      <p class="body" style="font-size: 16px; line-height: 1.6">We spent 20+ years inside enterprise data teams as contractors. Now we bring that hands‑on experience to organizations that need it without the big‑consultancy price.</p>
+      <a href="/about" class="link">About us →</a>
+    </div>
+    <div class="row gap-20" style="flex: 1 1 520px">
+      {founders.map((f) => (
+        <div class="card founder">
+          {f.photo ? <img src={f.photo} alt={f.name} width="72" height="72" class="avatar" /> : <span class="avatar placeholder">[photo]</span>}
+          <span class="fname">{f.name}</span>
+          <span class="muted" style="font-size: 14px">{f.role}</span>
+          {f.linkedin && <a href={f.linkedin} class="link" rel="noopener">LinkedIn →</a>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: 96px"><ChecklistSignup /></section>
+
+  <!-- BOOK -->
+  <section class="dark">
+    <div class="container section row gap-48" style="align-items: center; justify-content: space-between">
+      <div class="stack gap-20" style="flex: 1 1 480px">
+        <h2 class="h2" style="font-size: clamp(32px, 4vw, 48px)">30 minutes. Your data questions answered.</h2>
+        <ul class="check-list" style="color: var(--on-ink)">
+          <li>✓ Talk to a founder, not a salesperson</li>
+          <li>✓ Get a view on scope, cost and timing</li>
+          <li>✓ Leave with next steps, whether or not you hire us</li>
+          <li>✓ Scheduled in your time zone</li>
+        </ul>
+      </div>
+      <div class="stack gap-12" style="flex: 0 1 380px">
+        <a href="/book" class="btn btn-primary" style="min-height: 56px">Book my call →</a>
+        <span style="font-size: 14px; color: var(--on-ink-muted)">Or email <a href={`mailto:${site.email}`} style="color: var(--gold)">{site.email}</a></span>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .hero-copy { flex: 1 1 540px; min-width: 0; }
+  .chat { flex: 1 1 400px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 48px -24px rgba(7,7,46,.25); overflow: hidden; }
+  .chat-head { background: var(--ink); color: var(--white); padding: 14px 20px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .chat-sub { font-family: var(--mono); color: var(--on-ink-muted); font-size: 12px; font-weight: 400; }
+  .chat-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .bubble-q { margin: 0; align-self: flex-end; background: var(--blue); color: var(--white); border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 15px; max-width: 80%; }
+  .bubble-a { align-self: flex-start; background: #F1F1EC; border-radius: 14px 14px 14px 4px; padding: 14px 16px; font-size: 15px; line-height: 1.5; max-width: 90%; display: flex; flex-direction: column; gap: 10px; }
+  .bubble-a p { margin: 0; }
+  .bubble-a table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 13px; }
+  .bubble-a th, .bubble-a td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEEE8; }
+  .bubble-a th { color: var(--muted); font-weight: 400; }
+  .bubble-a th:last-child, .bubble-a td:last-child { text-align: right; }
+  .neg { color: #B42318; }
+  .src { font-size: 12px; color: var(--muted); }
+  .illus { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .why .h3 { font-size: 21px; }
+  .offer:hover { border-color: var(--blue); }
+  .offer .price { font-family: var(--display); font-size: 20px; font-weight: 600; margin-top: auto; padding-top: 10px; }
+  .card-dark .link { color: var(--gold); }
+  .case { background: var(--paper); padding: 30px; }
+  .case:hover { border-color: var(--blue); }
+  .quote { margin: 0; padding: 30px; gap: 16px; }
+  .qmark { font-family: var(--display); font-size: 56px; line-height: .6; color: var(--gold); }
+  .quote blockquote { margin: 0; font-size: 19px; line-height: 1.5; }
+  .quote figcaption { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .quote figcaption span { color: var(--on-ink-muted); }
+  .founder { flex: 1 1 240px; padding: 24px; gap: 10px; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; padding: 0; font-size: 12px; }
+  .fname { font-weight: 600; font-size: 18px; }
+</style>

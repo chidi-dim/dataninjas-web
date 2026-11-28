@@ -1,0 +1,6 @@
+# Old site URLs -> new pages (Netlify and Cloudflare Pages read this file)
+/updates            /insights   301
+/updates/*          /insights   301
+/meet-the-team      /about      301
+/careers            /about      301
+/booking            /book       301

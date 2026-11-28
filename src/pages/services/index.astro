@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers, otherServices } from '../../data/offers';
+---
+<Base title="Services" description="Four fixed-price ways to start with Microsoft Fabric and your data — assessment, migration, AI data agents and managed support.">
+  <section class="container stack gap-16" style="padding-top: 80px; padding-bottom: 56px">
+    <p class="eyebrow">~/ services</p>
+    <h1 class="h1" style="max-width: 860px">Four fixed‑price ways to start. Plus everything else data.</h1>
+    <p class="lede" style="max-width: 680px">Pick the offer that matches where you are today. Not sure? Book a free call and we'll point you to the right one — even if it isn't us.</p>
+  </section>
+
+  <section class="container stack gap-16" style="padding-bottom: 80px">
+    {offers.map((o, i) => (
+      <a href={`/services/${o.slug}`} class:list={['svc', { 'svc-dark': o.featured }]}>
+        <span class="svc-tag">{String(i + 1).padStart(2, '0')} · {o.duration}</span>
+        <div class="stack gap-8 svc-copy">
+          <h2 class="svc-title">{o.title}</h2>
+          <p class="body">{o.summary}</p>
+        </div>
+        <span class="svc-price">{o.price} →</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="band">
+    <div class="container section stack gap-32">
+      <h2 class="h2" style="font-size: 36px">Also on the menu</h2>
+      <div class="grid" style="--min: 260px; gap: 28px 32px">
+        {otherServices.map((s) => (
+          <div class="stack gap-8"><h3 class="h3" style="font-size: 18px; font-family: var(--body)">{s.title}</h3><p class="body">{s.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which one fits? Ask us in a 30‑minute call." />
+</Base>
+
+<style>
+  .svc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; color: var(--ink); }
+  .svc:hover { border-color: var(--blue); color: var(--ink); }
+  .svc-dark { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .svc-dark:hover { color: var(--white); }
+  .svc-dark .body { color: var(--on-ink); }
+  .svc-tag { flex: 0 0 150px; font-family: var(--mono); font-size: 13px; color: var(--blue); }
+  .svc-dark .svc-tag, .svc-dark .svc-price { color: var(--gold); }
+  .svc-copy { flex: 1 1 420px; }
+  .svc-title { font-size: 26px; font-weight: 600; }
+  .svc-price { font-weight: 600; font-size: 15px; color: var(--blue); }
+</style>

@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+// TODO: swap names for logo images in /public/logos/ once permission is confirmed.
+---
+<section aria-label="Clients" class="band">
+  <div class="container strip">
+    <p class="muted label">Our consultants have delivered data work for</p>
+    <ul class="names">
+      {site.clients.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .strip { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .label { margin: 0; font-size: 14px; max-width: 240px; }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 36px; font-family: var(--display); font-weight: 600; font-size: 19px; color: #7A7A8C; }
+</style>

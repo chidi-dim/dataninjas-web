@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChecklistSignup from '../../components/ChecklistSignup.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const topics = ['All', ...Array.from(new Set(posts.map((p) => p.data.topic)))];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<Base title="Insights" description="Practical notes on Microsoft Fabric, data migration, governance and AI.">
+  <section class="container row gap-32" style="padding-top: 80px; padding-bottom: 32px; align-items: flex-end; justify-content: space-between">
+    <div class="stack gap-16" style="flex: 1 1 560px">
+      <p class="eyebrow">~/ insights</p>
+      <h1 class="h1" style="font-size: clamp(38px, 5vw, 56px)">Practical notes on Fabric, data and AI.</h1>
+    </div>
+    <label class="field" style="flex: 0 1 340px" for="ins-search">Search articles
+      <input id="ins-search" class="input" type="search" placeholder="e.g. migration" data-search />
+    </label>
+  </section>
+
+  <section class="container stack gap-24" style="padding-bottom: 40px">
+    <div role="group" aria-label="Filter by topic" class="row gap-8" data-topics>
+      {topics.map((t, i) => <button type="button" class="chip" data-topic={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+    </div>
+    <div class="grid" style="--min: 340px; gap: 28px">
+      {posts.map((p) => (
+        <a href={`/insights/${p.id}`} class="post" data-post data-topic={p.data.topic} data-title={p.data.title.toLowerCase()}>
+          <div class="placeholder" style="height: 200px">[cover image]</div>
+          <span class="muted" style="font-size: 13px">{p.data.topic} · {fmt(p.data.date)}</span>
+          <span class="post-title">{p.data.title}</span>
+          <span class="link">Read →</span>
+        </a>
+      ))}
+    </div>
+    <p class="muted" data-empty hidden>No articles match. Try another word.</p>
+  </section>
+
+  <section class="container" style="padding-top: 40px; padding-bottom: 88px"><ChecklistSignup /></section>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const group = document.querySelector('[data-topics]');
+  const posts = document.querySelectorAll<HTMLElement>('[data-post]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let topic = 'All';
+  const apply = () => {
+    const q = (search?.value || '').trim().toLowerCase();
+    let shown = 0;
+    posts.forEach((p) => {
+      const on = (topic === 'All' || p.dataset.topic === topic) && (!q || (p.dataset.title || '').includes(q));
+      p.hidden = !on; if (on) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  search?.addEventListener('input', apply);
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topic]');
+    if (!btn) return;
+    topic = btn.dataset.topic || 'All';
+    group.querySelectorAll('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    apply();
+  });
+</script>
+
+<style>
+  .post { display: flex; flex-direction: column; gap: 12px; color: var(--ink); }
+  .post:hover .post-title { color: var(--blue); }
+  .post[hidden] { display: none; }
+  .post-title { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.25; }
+</style>

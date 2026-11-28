@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, founders } from '../data/site';
+const principles = [
+  ['Senior people only', 'The people you meet are the people who do the work.'],
+  ['Fixed scope, fixed price', 'You know the cost and the deliverables before we start.'],
+  ['Honest advice', 'Fabric is our specialism, but we recommend what fits.'],
+  ['You own it after', "Documentation and training, so your team isn't stuck with us."],
+];
+---
+<Base title="About" description="DataNinjas is a data consultancy founded by two senior consultants with 20+ years inside enterprise data teams.">
+  <section class="container row gap-48" style="padding-top: 80px; padding-bottom: 64px; align-items: flex-end">
+    <div class="stack gap-16" style="flex: 1 1 560px">
+      <p class="eyebrow">~/ about us</p>
+      <h1 class="h1" style="font-size: clamp(38px, 5vw, 56px)">We spent 20+ years inside data teams. Now we work for yours.</h1>
+    </div>
+    <p class="body" style="flex: 1 1 400px; font-size: 18px; line-height: 1.6">DataNinjas was started by two senior consultants who'd built data platforms for banks, government and global brands as contractors. We saw the same thing everywhere: good people, stuck on slow, fragile data. So we started a consultancy that fixes it — without the big‑firm overhead.</p>
+  </section>
+
+  <section class="container row gap-20" style="padding-bottom: 80px">
+    {founders.map((f) => (
+      <div class="card person">
+        {f.photo ? <img src={f.photo} alt={f.name} width="140" height="160" class="photo" /> : <div class="photo placeholder">[photo]</div>}
+        <div class="stack gap-8" style="flex: 1 1 240px">
+          <h2 class="pname">{f.name}</h2>
+          <span class="muted" style="font-size: 15px">{f.role}</span>
+          <p class="body">{f.bio}</p>
+          <div class="row gap-8">{f.skills.map((s) => <span class="skill">{s}</span>)}</div>
+          {f.linkedin && <a href={f.linkedin} class="link" rel="noopener">LinkedIn →</a>}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="band">
+    <div class="container section stack gap-32">
+      <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">How we work</h2>
+      <div class="grid" style="--min: 260px; gap: 28px 32px">
+        {principles.map(([t, b]) => (
+          <div class="stack gap-8 principle"><h3 class="h3" style="font-family: var(--body); font-size: 18px">{t}</h3><p class="body">{b}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section stack gap-24">
+    <h2 class="h2" style="font-size: 32px">Credentials</h2>
+    <div class="row gap-12">{site.credentials.map((c) => <span class="badge" style="padding: 12px 16px; font-size: 14px">{c}</span>)}</div>
+    <p class="body muted">Our consultants have delivered data work for {site.clients.join(' · ')}.</p>
+  </section>
+
+  <section class="container" style="padding-bottom: 80px">
+    <div class="careers">
+      <div class="stack gap-8" style="max-width: 640px">
+        <h2 class="h3" style="font-size: 26px; font-weight: 700">Senior Fabric engineer or consultant?</h2>
+        <p class="body" style="font-size: 16px">We work with a bench of trusted associates. Send your CV to {site.email}.</p>
+      </div>
+      <a href={`mailto:${site.email}?subject=Associate%20application`} class="btn btn-outline">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .person { flex: 1 1 480px; padding: 32px; flex-direction: row; flex-wrap: wrap; gap: 24px; }
+  .photo { flex: 0 0 140px; width: 140px; height: 160px; border-radius: 14px; object-fit: cover; }
+  .pname { font-size: 26px; font-weight: 700; }
+  .skill { background: #F1F1EC; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; }
+  .principle { border-top: 3px solid var(--blue); padding-top: 16px; }
+  .careers { background: var(--sand); border-radius: 20px; padding: 36px 44px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) { .careers { padding: 28px 22px; } .person { padding: 22px; } }
+</style>

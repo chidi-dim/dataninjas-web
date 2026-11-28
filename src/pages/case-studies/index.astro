@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const cases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const filters = [['all', 'All'], ['platform', 'Fabric platforms'], ['migration', 'Migration'], ['ai', 'AI & analytics']];
+---
+<Base title="Case studies" description="Data platforms, migrations and AI projects we've delivered — what we built and what it changed.">
+  <section class="container stack gap-16" style="padding-top: 80px; padding-bottom: 40px">
+    <p class="eyebrow">~/ case studies</p>
+    <h1 class="h1" style="max-width: 820px">Real platforms. Real numbers.</h1>
+    <p class="lede">What we built, what it changed, and what the people who use it say.</p>
+  </section>
+
+  <section class="container stack gap-24" style="padding-bottom: 96px">
+    <div role="group" aria-label="Filter by service" class="row gap-8" data-filters>
+      {filters.map(([k, l], i) => <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    <div class="grid" style="--min: 340px">
+      {cases.map((c) => (
+        <a href={`/case-studies/${c.id}`} class="cs" data-kind={c.data.service}>
+          <div class="placeholder" style="height: 180px; border-radius: 0">[project image or dashboard screenshot]</div>
+          <div class="stack gap-12" style="padding: 26px">
+            <span class="meta">{c.data.sector} · {c.data.serviceLabel}</span>
+            <span class="big-number" style="font-size: 30px">{c.data.result}</span>
+            <span class="body" style="font-size: 16px">{c.data.summary}</span>
+            <span class="link">Read the story →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="muted" data-empty hidden>No case studies in this category yet.</p>
+  </section>
+
+  <CtaBand title="Want results like these? Start with a 30‑minute call." dark />
+</Base>
+
+<script>
+  const group = document.querySelector('[data-filters]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-kind]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    group.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    cards.forEach((c) => { const on = f === 'all' || c.dataset.kind === f; c.hidden = !on; if (on) shown++; });
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>
+
+<style>
+  .cs { background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
+  .cs:hover { border-color: var(--blue); color: var(--ink); }
+  .cs[hidden] { display: none; }
+</style>

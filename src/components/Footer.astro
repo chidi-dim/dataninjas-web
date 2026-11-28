@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { offers } from '../data/offers';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="stack gap-12 brand-col">
+      <a href="/" class="footer-brand" aria-label="DataNinjas home"><Logo /></a>
+      <p>{site.tagline}</p>
+      <a href="/book" class="cta">Book a free call →</a>
+    </div>
+    <div class="stack gap-8 col">
+      <span class="col-title">Services</span>
+      {offers.map((o) => <a href={`/services/${o.slug}`}>{o.label}</a>)}
+    </div>
+    <div class="stack gap-8 col">
+      <span class="col-title">Company</span>
+      <a href="/about">About</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/insights">Insights</a>
+      <a href="/book">Contact</a>
+    </div>
+    <div class="stack gap-8 col">
+      <span class="col-title">Follow</span>
+      <a href={site.linkedin} rel="noopener">LinkedIn</a>
+      <a href={site.x} rel="noopener">X</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {site.legalName}. All rights reserved.</span>
+    <div class="row gap-20"><a href="/privacy">Privacy notice</a><a href="/privacy#terms">Terms</a></div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: var(--on-ink-muted); font-size: 14px; }
+  .site-footer a { color: var(--on-ink-muted); }
+  .site-footer a:hover { color: var(--white); }
+  .footer-top { padding-top: 56px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+  .brand-col { flex: 1 1 260px; }
+  .footer-brand { color: var(--white) !important; }
+  .brand-col p { margin: 0; line-height: 1.6; max-width: 300px; }
+  .cta { color: var(--gold) !important; font-weight: 600; font-size: 15px; }
+  .col { flex: 0 1 180px; }
+  .col-title { color: var(--white); font-weight: 600; }
+  .footer-bottom { padding-top: 20px; padding-bottom: 32px; border-top: 1px solid var(--ink-line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; }
+</style>

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { offers } from '../data/offers';
+const topics = ['Not sure yet', ...offers.map((o) => o.label), 'Something else'];
+const action = site.formEndpoint || `mailto:${site.email}?subject=Call%20request`;
+const method = site.formEndpoint ? 'post' : 'get';
+---
+<Base title="Book a free call" description="Book a free 30-minute call with a DataNinjas founder. Get a view on scope, cost and timing for your data or Microsoft Fabric project.">
+  <section class="container row gap-48" style="padding-top: 72px; padding-bottom: 96px; align-items: flex-start">
+    <div class="stack gap-16" style="flex: 1 1 360px">
+      <p class="eyebrow">~/ book a call</p>
+      <h1 class="h1" style="font-size: clamp(36px, 4.4vw, 48px)">30 minutes. Your data questions answered.</h1>
+      <ul class="check-list" style="color: var(--text)">
+        <li>✓ Talk to a founder, not a salesperson</li>
+        <li>✓ Get a view on scope, cost and timing</li>
+        <li>✓ Leave with next steps, whether or not you hire us</li>
+        <li>✓ Scheduled in your time zone</li>
+      </ul>
+      <div class="stack gap-8 contact">
+        <span>Prefer email? <a href={`mailto:${site.email}`} class="link">{site.email}</a></span>
+        {site.phone && <span>Or call <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></span>}
+      </div>
+    </div>
+
+    <div class="panel">
+      {site.bookingUrl ? (
+        <iframe src={site.bookingUrl} title="Book a call" loading="lazy" style="width: 100%; min-height: 720px; border: 0"></iframe>
+      ) : (
+        <form action={action} method={method} class="stack gap-24">
+          <input type="hidden" name="form" value="call-request" />
+          <fieldset class="stack gap-12">
+            <legend class="q">1. What do you want to talk about?</legend>
+            <div class="row gap-8">
+              {topics.map((t, i) => (
+                <label class="opt"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="stack gap-12">
+            <legend class="q">2. When suits you? <span class="muted" style="font-weight: 400">(your time zone)</span></legend>
+            <div class="row gap-8">
+              {['Mornings', 'Midday', 'Afternoons', 'Any time'].map((t, i) => (
+                <label class="opt"><input type="radio" name="when" value={t} checked={i === 3} /><span>{t}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="stack gap-12">
+            <legend class="q">3. Your details</legend>
+            <div class="row gap-12">
+              <label class="field f" for="bk-n">Name<input id="bk-n" class="input" name="name" required autocomplete="name" /></label>
+              <label class="field f" for="bk-e">Work email<input id="bk-e" class="input" type="email" name="email" required autocomplete="email" /></label>
+              <label class="field f" for="bk-c">Company<input id="bk-c" class="input" name="company" autocomplete="organization" /></label>
+              <label class="field f" for="bk-s">How did you hear about us?
+                <select id="bk-s" class="input" name="source">
+                  <option>We spoke on the phone</option><option>LinkedIn</option><option>Search</option><option>Referral</option><option>Other</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" for="bk-m">Anything we should know? (optional)<textarea id="bk-m" class="input" name="message" rows="3"></textarea></label>
+          </fieldset>
+          <button type="submit" class="btn btn-primary" style="min-height: 54px">Request my call</button>
+          <p class="muted" style="margin: 0; font-size: 13px">We'll reply within one working day with times. We use your details only to arrange this call. See our <a href="/privacy">privacy notice</a>.</p>
+        </form>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; color: var(--text); }
+  .panel { flex: 1 1 560px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .q { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .opt span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--white); color: var(--ink); border: 1px solid var(--line-2); }
+  .opt input:checked + span { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .opt input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .f { flex: 1 1 220px; }
+  @media (max-width: 640px) { .panel { padding: 22px; } }
+</style>
