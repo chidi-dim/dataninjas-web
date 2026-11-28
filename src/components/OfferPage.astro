@@ -18,7 +18,7 @@ const faqSchema = {
 
   <section class="container hero">
     <div class="stack gap-20" style="flex: 1 1 560px; min-width: 0">
-      <a href="/services" class="link">← All services</a>
+      <a href="/microsoft-fabric" class="link">← Microsoft Fabric</a>
       <p class="eyebrow">~/ {o.tag}</p>
       <h1 class="h1" style="font-size: clamp(38px, 5vw, 56px)">{o.title}</h1>
       <p class="lede">{o.lede}</p>
@@ -96,9 +96,9 @@ const faqSchema = {
   </section>
 
   <section class="container stack gap-16" style="padding-bottom: 80px">
-    <span class="muted" style="font-size: 14px; font-weight: 600">Other ways to start</span>
+    <span class="muted" style="font-size: 14px; font-weight: 600">Other Microsoft Fabric offers</span>
     <div class="row gap-12">
-      {others.map((x) => <a href={`/services/${x.slug}`} class="other">{x.label} →</a>)}
+      {others.map((x) => <a href={`/microsoft-fabric/${x.slug}`} class="other">{x.label} →</a>)}
     </div>
   </section>
 </Base>

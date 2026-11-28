@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import { offers } from '../data/offers';
-const topics = ['Not sure yet', ...offers.map((o) => o.label), 'Power BI', 'Data governance', 'Something else'];
+import { services } from '../data/capabilities';
+const topics = ['Not sure yet', 'Microsoft Fabric', ...services.map((s) => s.label), 'Something else'];
 const action = site.formEndpoint || `mailto:${site.email}?subject=Call%20request`;
 const method = site.formEndpoint ? 'post' : 'get';
 ---

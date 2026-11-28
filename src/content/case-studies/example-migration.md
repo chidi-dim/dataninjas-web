@@ -11,7 +11,8 @@ stats:
   - { value: "[number]", label: "[e.g. reports migrated]" }
   - { value: "[number]", label: "[e.g. % faster refresh]" }
 tech: ["Microsoft Fabric", "Power BI"]
-offer: data-migration
+offer: migration
+related: { href: "/services/data-migration", label: "Data migration" }
 order: 2
 ---
 

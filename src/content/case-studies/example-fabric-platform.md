@@ -13,7 +13,8 @@ stats:
   - { value: "[number]", label: "[e.g. weeks to go live]" }
 quote: { text: "[Client quote about the outcome.]", name: "[Name]", role: "[Title, Company]" }
 tech: ["Microsoft Fabric", "Power BI", "Data Factory", "Purview"]
-offer: data-migration
+offer: migration
+related: { href: "/microsoft-fabric", label: "Microsoft Fabric" }
 order: 1
 ---
 

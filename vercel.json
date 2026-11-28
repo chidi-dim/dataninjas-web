@@ -1,10 +1,59 @@
 {
   "redirects": [
-    { "source": "/updates", "destination": "/insights", "permanent": true },
-    { "source": "/updates/:id", "destination": "/insights", "permanent": true },
-    { "source": "/meet-the-team", "destination": "/about", "permanent": true },
-    { "source": "/careers", "destination": "/about", "permanent": true },
-    { "source": "/booking", "destination": "/contact", "permanent": true },
-    { "source": "/book", "destination": "/contact", "permanent": true }
+    {
+      "source": "/updates",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/updates/:id",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/meet-the-team",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/booking",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/services/fabric-readiness-assessment",
+      "destination": "/microsoft-fabric/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/services/talk-to-your-data",
+      "destination": "/microsoft-fabric/data-agents",
+      "permanent": true
+    },
+    {
+      "source": "/services/managed-fabric",
+      "destination": "/microsoft-fabric/managed",
+      "permanent": true
+    },
+    {
+      "source": "/services/power-bi",
+      "destination": "/microsoft-fabric/power-bi",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    }
   ]
 }

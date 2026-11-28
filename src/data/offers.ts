@@ -1,4 +1,4 @@
-// The four fixed-price offers. Each one becomes a page at /services/<slug>.
+// The four fixed-price Microsoft Fabric offers. Each one becomes a page at /microsoft-fabric/<slug>.
 export type Offer = {
   slug: string;
   label: string;
@@ -19,8 +19,8 @@ export type Offer = {
 
 export const offers: Offer[] = [
   {
-    slug: 'fabric-readiness-assessment',
-    label: 'Readiness assessment',
+    slug: 'readiness-assessment',
+    label: 'Fabric readiness assessment',
     title: 'Fabric readiness assessment',
     tag: '2 weeks · start here',
     duration: '2 weeks',
@@ -54,20 +54,20 @@ export const offers: Offer[] = [
     ],
   },
   {
-    slug: 'data-migration',
-    label: 'Data migration',
-    title: 'Data migration',
+    slug: 'migration',
+    label: 'Fabric migration',
+    title: 'Migration to Microsoft Fabric',
     tag: '4–12 weeks',
     duration: '4–12 weeks',
     cta: 'Plan my migration',
-    summary: 'Move from on‑prem SQL, legacy warehouses, Synapse or another cloud — to Fabric or wherever fits — with no reporting downtime.',
-    lede: 'Move your data and reports off old platforms — onto Fabric or wherever fits — without breaking the reports people rely on.',
+    summary: 'Move from Power BI Premium, Azure Synapse, SQL Server or another cloud to Microsoft Fabric — with no reporting downtime.',
+    lede: 'Move your workspaces, pipelines and warehouses to Microsoft Fabric — from Power BI Premium, Azure Synapse, SQL Server or another cloud — without breaking the reports people rely on.',
     price: 'From £25,000',
     priceNote: 'Fixed quote after a free scoping call, based on the size of your estate.',
     forWho: [
       'Your Power BI Premium (P SKU) capacity is ending',
       'You need to retire Synapse, on‑prem SQL Server or a legacy warehouse',
-      'You are consolidating several clouds or tools into one platform',
+      'You are consolidating several Azure services or clouds onto Fabric',
     ],
     deliverables: [
       'Migration plan with a cut‑over date',
@@ -85,19 +85,19 @@ export const offers: Offer[] = [
     ],
     faq: [
       { q: 'Will our reports go down?', a: 'No. Old and new run side by side until the numbers match, then we switch.' },
-      { q: 'Can you migrate from non‑Microsoft platforms?', a: 'Yes — databases, warehouses and other clouds. Fabric is our specialism, not our only option.' },
+      { q: 'Can you migrate to Fabric from non‑Microsoft platforms?', a: 'Yes — including AWS, Google Cloud, Snowflake, Oracle and on‑premises databases.' },
       { q: 'How do you prove the numbers match?', a: 'We run reconciliation checks on key measures and share the results before cut‑over.' },
     ],
   },
   {
-    slug: 'talk-to-your-data',
-    label: 'Talk to your data',
-    title: '“Talk to your data” pilot',
+    slug: 'data-agents',
+    label: 'Fabric data agents',
+    title: '“Talk to your data” — Fabric data agent pilot',
     tag: '6 weeks · most popular',
     duration: '6 weeks',
     cta: 'Start a pilot',
     summary: 'A governed Fabric data agent on one business area — sales, finance or operations — tested with real users and ready to roll out.',
-    lede: 'Give managers an AI data agent that answers questions about sales, finance or operations in plain English — on your governed data, with your permissions.',
+    lede: 'Give managers a Microsoft Fabric data agent that answers questions about sales, finance or operations in plain English — in Teams or Copilot, on your governed data, with your permissions.',
     price: 'From £15,000',
     priceNote: 'Fixed fee for one business area and a pilot group of users.',
     forWho: [
@@ -127,7 +127,7 @@ export const offers: Offer[] = [
     featured: true,
   },
   {
-    slug: 'managed-fabric',
+    slug: 'managed',
     label: 'Managed Fabric',
     title: 'Managed Fabric',
     tag: 'monthly',
@@ -162,13 +162,4 @@ export const offers: Offer[] = [
       { q: 'Do you support more than Fabric?', a: 'Yes — Power BI and the wider Azure data services around it.' },
     ],
   },
-];
-
-export const otherServices = [
-  { title: 'Power BI & dashboards', text: 'Reports people actually open, built on a clean semantic model.' },
-  { title: 'Data governance with Purview', text: 'Classify, label and protect sensitive data before AI touches it.' },
-  { title: 'Data engineering', text: 'Medallion pipelines, lakehouses and warehouses that refresh on time.' },
-  { title: 'Analytics & ML', text: 'Forecasting and predictive models that feed real decisions.' },
-  { title: 'Platform health checks', text: 'A fast review of an existing platform: cost, speed and risk.' },
-  { title: 'Team training', text: 'Hands‑on Fabric and Power BI sessions for your analysts.' },
 ];

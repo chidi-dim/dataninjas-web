@@ -5,7 +5,7 @@ date: 2025-05-28
 topic: AI
 author: "[Author name]"
 readMinutes: 5
-cta: talk-to-your-data
+cta: { href: "/services/conversational-analytics", label: "AI & conversational analytics" }
 ---
 
 [PLACEHOLDER — paste the original article text here before launch.]

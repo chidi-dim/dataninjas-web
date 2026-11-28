@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import ChecklistSignup from '../components/ChecklistSignup.astro';
 import { offers } from '../data/offers';
-import { capabilities } from '../data/capabilities';
+import { services } from '../data/capabilities';
 import Icon from '../components/Icon.astro';
 import { site, founders } from '../data/site';
 import { getCollection } from 'astro:content';
@@ -11,15 +11,10 @@ import { getCollection } from 'astro:content';
 const cases = (await getCollection('case-studies', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 2);
-const expertise = [
-  { href: '/microsoft-fabric', title: 'Microsoft Fabric', text: 'Design, implement and optimise end‑to‑end Fabric platforms.', icon: 'layers' },
-  ...capabilities.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon })),
-  { href: '/services/data-migration', title: 'Data migration', text: 'Move from legacy systems and other clouds with no downtime.', icon: 'migrate' },
-  { href: '/services/talk-to-your-data', title: 'AI & conversational analytics', text: 'Let people ask questions in plain English and get trusted answers.', icon: 'chat' },
-];
+const expertise = services.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon }));
 const trust = [
+  { icon: 'compass', title: 'Vendor‑neutral data experts' },
   { icon: 'layers', title: 'Microsoft Fabric specialists' },
-  { icon: 'compass', title: 'Fixed scope, fixed price' },
   { icon: 'users', title: 'Senior‑led delivery' },
   { icon: 'shield', title: 'Governance & security built in' },
 ];
@@ -31,17 +26,15 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
     <div class="stack gap-20 hero-copy">
       <p class="eyebrow">~/ data consultancy · Microsoft Fabric specialists</p>
       <h1 class="h1">Get your data where it needs to be. Then let your people ask it questions.</h1>
-      <p class="lede">We migrate, model and govern data on any platform — and we specialize in Microsoft Fabric, Power BI and Purview, including AI data agents that answer questions in plain English instead of waiting for a report.</p>
+      <p class="lede">We help organisations move, model, govern and use their data — on whichever platform they run. And we're Microsoft Fabric specialists, with fixed‑price offers to get you there faster.</p>
       <div class="row gap-12">
         <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
-        <a href="/services" class="btn btn-outline">See fixed‑price offers</a>
-      </div>
-      <div class="row gap-8">
-        {site.credentials.map((c) => <span class="badge">{c}</span>)}
+        <a href="/services" class="btn btn-outline">Data services</a>
+        <a href="/microsoft-fabric" class="btn btn-outline">Microsoft Fabric</a>
       </div>
     </div>
     <div class="chat" aria-label="Illustrative example of a data agent conversation">
-      <div class="chat-head"><span>Sales data agent</span><span class="chat-sub">on Microsoft Fabric</span></div>
+      <div class="chat-head"><span>Sales data assistant</span><span class="chat-sub">on your data platform</span></div>
       <div class="chat-body">
         <p class="bubble-q">Which regions missed target last quarter, and why?</p>
         <div class="bubble-a">
@@ -50,7 +43,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
             <thead><tr><th scope="col">Region</th><th scope="col">vs target</th></tr></thead>
             <tbody><tr><td>Region A</td><td class="neg">below</td></tr><tr><td>Region B</td><td class="neg">below</td></tr></tbody>
           </table>
-          <p class="src">Source: Sales semantic model · governed by Purview</p>
+          <p class="src">Source: governed sales model · access checked</p>
         </div>
         <p class="illus">Illustrative example</p>
       </div>
@@ -66,24 +59,33 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
 
   <ClientStrip />
 
-  <!-- WHY NOW -->
+  <!-- TWO TRACKS -->
   <section class="container section stack gap-32">
-    <div class="stack gap-12" style="max-width: 700px">
-      <p class="eyebrow">~/ why now</p>
-      <h2 class="h2">Three reasons data is on your agenda this year.</h2>
+    <div class="stack gap-12" style="max-width: 760px">
+      <p class="eyebrow">~/ two ways we help</p>
+      <h2 class="h2">Data expertise on any platform. Deep specialism in Microsoft Fabric.</h2>
     </div>
-    <div class="grid" style="--min: 280px">
-      <div class="why"><h3 class="h3">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends — without paying more.</p></div>
-      <div class="why"><h3 class="h3">AI needs a clean data foundation</h3><p class="body">Copilot and AI agents are only as good as the data behind them. Fabric and OneLake give them one trusted source.</p></div>
-      <div class="why"><h3 class="h3">Governance can't be an afterthought</h3><p class="body">Before anyone chats with company data, Purview classifies and protects what's sensitive. We set that up first.</p></div>
+    <div class="grid" style="--min: 340px">
+      <a href="/services" class="card track">
+        <span class="tag">Data services · vendor‑neutral</span>
+        <h3 class="h3" style="font-size: 26px">Data services</h3>
+        <p class="body">Strategy, engineering, warehousing, migration, dashboards, AI and governance — on AWS, Google Cloud, Snowflake, Databricks, Microsoft or whatever you run.</p>
+        <span class="link" style="margin-top: auto">Explore data services →</span>
+      </a>
+      <a href="/microsoft-fabric" class="card card-dark track">
+        <span class="tag">Microsoft specialists</span>
+        <h3 class="h3" style="font-size: 26px">Microsoft Fabric</h3>
+        <p class="body">Fixed‑price Fabric assessments, migrations from Power BI Premium and Synapse, Fabric data agents, Power BI, Purview and managed support.</p>
+        <span class="link" style="margin-top: auto">Explore Microsoft Fabric →</span>
+      </a>
     </div>
   </section>
 
   <!-- EXPERTISE -->
   <section class="container stack gap-32" style="padding-bottom: 96px">
     <div class="row gap-16" style="justify-content: space-between; align-items: flex-end">
-      <div class="stack gap-12" style="max-width: 700px"><p class="eyebrow">~/ what we do</p><h2 class="h2">End‑to‑end data expertise.</h2></div>
-      <a href="/services" class="link">View all services →</a>
+      <div class="stack gap-12" style="max-width: 700px"><p class="eyebrow">~/ data services</p><h2 class="h2">End‑to‑end data expertise.</h2></div>
+      <a href="/services" class="link">All data services →</a>
     </div>
     <div class="grid" style="--min: 250px">
       {expertise.map((e) => (
@@ -99,12 +101,12 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
   <!-- OFFERS -->
   <section class="container stack gap-32" style="padding-bottom: 96px">
     <div class="stack gap-12" style="max-width: 700px">
-      <p class="eyebrow">~/ fixed‑price offers</p>
-      <h2 class="h2">Clear scope. Clear price. Start in weeks.</h2>
+      <p class="eyebrow">~/ microsoft fabric · fixed‑price offers</p>
+      <h2 class="h2">Microsoft Fabric: clear scope, clear price.</h2>
     </div>
     <div class="grid">
       {offers.map((o) => (
-        <a href={`/services/${o.slug}`} class:list={['card', 'offer', { 'card-dark': o.featured }]}>
+        <a href={`/microsoft-fabric/${o.slug}`} class:list={['card', 'offer', { 'card-dark': o.featured }]}>
           <span class="tag">{o.tag}</span>
           <h3 class="h3">{o.title}</h3>
           <p class="body">{o.summary}</p>
@@ -113,7 +115,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
         </a>
       ))}
     </div>
-    <p class="body muted">Also: Power BI dashboards, analytics, data governance and platform health checks — on Fabric or any platform. <a href="/services" class="link">See all services</a>.</p>
+    <p class="body muted">Also on the Microsoft stack: <a href="/microsoft-fabric/power-bi" class="link">Power BI</a> and <a href="/microsoft-fabric/purview" class="link">Microsoft Purview</a>. Not on Microsoft? See our <a href="/services" class="link">data services</a>.</p>
   </section>
 
   <!-- CASE STUDIES -->
@@ -206,6 +208,8 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
   .trust li { display: flex; align-items: center; gap: 12px; }
   .t-ico, .e-ico { color: var(--blue); }
   .exp:hover { border-color: var(--blue); }
+  .track:hover { border-color: var(--blue); }
+  .card-dark.track:hover { background: var(--ink-2); }
   .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
   .why .h3 { font-size: 21px; }
   .offer:hover { border-color: var(--blue); }

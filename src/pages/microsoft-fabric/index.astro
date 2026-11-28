@@ -1,15 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { offers } from '../data/offers';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers } from '../../data/offers';
+import { microsoftPages } from '../../data/capabilities';
+import { site } from '../../data/site';
 import { getCollection } from 'astro:content';
 
 const stages = [
-  { title: 'Plan', text: 'Assess your data estate, size capacity and build a costed roadmap.', href: '/services/fabric-readiness-assessment', link: 'Readiness assessment', icon: 'compass' },
-  { title: 'Migrate', text: 'Move from Power BI Premium, Synapse, SQL Server or other clouds without downtime.', href: '/services/data-migration', link: 'Data migration', icon: 'migrate' },
-  { title: 'Innovate', text: 'Put AI data agents on governed data, so people can ask questions in plain English.', href: '/services/talk-to-your-data', link: 'Talk to your data', icon: 'chat' },
-  { title: 'Run', text: 'Keep pipelines, capacity and costs healthy with ongoing expert support.', href: '/services/managed-fabric', link: 'Managed Fabric', icon: 'layers' },
+  { title: 'Plan', text: 'Assess your data estate, size capacity and build a costed roadmap.', href: '/microsoft-fabric/readiness-assessment', link: 'Fabric readiness assessment', icon: 'compass' },
+  { title: 'Migrate', text: 'Move from Power BI Premium, Synapse, SQL Server or other clouds without downtime.', href: '/microsoft-fabric/migration', link: 'Fabric migration', icon: 'migrate' },
+  { title: 'Innovate', text: 'Put AI data agents on governed data, so people can ask questions in plain English.', href: '/microsoft-fabric/data-agents', link: 'Fabric data agents', icon: 'chat' },
+  { title: 'Run', text: 'Keep pipelines, capacity and costs healthy with ongoing expert support.', href: '/microsoft-fabric/managed', link: 'Managed Fabric', icon: 'layers' },
 ];
 const faq = [
   { q: 'What is Microsoft Fabric?', a: 'Microsoft’s all‑in‑one analytics platform. It brings data engineering, warehousing, real‑time data, Power BI and AI together on one shared store called OneLake.' },
@@ -30,8 +32,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <p class="lede">Plan, migrate and run Microsoft Fabric to bring your data, analytics and AI together on one governed platform.</p>
     <div class="row gap-12">
       <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
-      <a href="/services/fabric-readiness-assessment" class="btn btn-outline">Start with an assessment</a>
+      <a href="/microsoft-fabric/readiness-assessment" class="btn btn-outline">Start with an assessment</a>
     </div>
+    <div class="row gap-8">{site.credentials.map((c) => <span class="badge">{c}</span>)}</div>
   </section>
 
   <section class="band">
@@ -55,6 +58,30 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
+
+  <section class="container stack gap-32" style="padding-bottom: 80px">
+    <div class="stack gap-12"><p class="eyebrow">~/ why now</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Three reasons Fabric is on your agenda this year.</h2></div>
+    <div class="grid" style="--min: 280px">
+      <div class="why"><h3 class="h3" style="font-size: 21px">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends — without paying more.</p></div>
+      <div class="why"><h3 class="h3" style="font-size: 21px">Copilot needs a clean foundation</h3><p class="body">Copilot and Fabric data agents are only as good as the data behind them. OneLake gives them one trusted source.</p></div>
+      <div class="why"><h3 class="h3" style="font-size: 21px">Governance before AI</h3><p class="body">Microsoft Purview classifies and protects sensitive data before anyone chats with it. We set that up first.</p></div>
+    </div>
+  </section>
+
+  <section class="container stack gap-24" style="padding-bottom: 80px">
+    <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Across the Microsoft data stack</h2>
+    <div class="grid" style="--min: 300px">
+      {microsoftPages.map((m) => (
+        <a href={`/microsoft-fabric/${m.slug}`} class="card stage">
+          <span class="ico"><Icon name={m.icon} /></span>
+          <h3 class="h3">{m.title}</h3>
+          <p class="body">{m.summary}</p>
+          <span class="link" style="margin-top: auto">Learn more →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <section class="container stack gap-24" style="padding-bottom: 80px">
     <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Fixed‑price Fabric offers</h2>
     <div class="table-wrap">
@@ -62,7 +89,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <thead><tr><th scope="col">Offer</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>
         <tbody>
           {offers.map((o) => (
-            <tr><th scope="row">{o.title}</th><td>{o.duration}</td><td class="p">{o.price}</td><td><a href={`/services/${o.slug}`} class="link">Details →</a></td></tr>
+            <tr><th scope="row">{o.title}</th><td>{o.duration}</td><td class="p">{o.price}</td><td><a href={`/microsoft-fabric/${o.slug}`} class="link">Details →</a></td></tr>
           ))}
         </tbody>
       </table>
@@ -106,6 +133,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 </Base>
 
 <style>
+  .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
   .stage:hover { border-color: var(--blue); }
   .ico { color: var(--blue); }
   .table-wrap { position: relative; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }

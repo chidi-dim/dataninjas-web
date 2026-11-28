@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { site } from '../data/site';
 import { offers } from '../data/offers';
-import { capabilities } from '../data/capabilities';
+import { services, microsoftPages } from '../data/capabilities';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -13,15 +13,14 @@ const year = new Date().getFullYear();
       <a href="/contact" class="cta">Book a free call →</a>
     </div>
     <div class="stack gap-8 col">
-      <span class="col-title">Services</span>
-      <a href="/microsoft-fabric">Microsoft Fabric</a>
-      {capabilities.map((c) => <a href={`/services/${c.slug}`}>{c.label}</a>)}
-      <a href="/services/data-migration">Data migration</a>
-      <a href="/services/talk-to-your-data">AI & conversational analytics</a>
+      <span class="col-title">Data services</span>
+      {services.map((c) => <a href={`/services/${c.slug}`}>{c.label}</a>)}
     </div>
     <div class="stack gap-8 col">
-      <span class="col-title">Offers</span>
-      {offers.map((o) => <a href={`/services/${o.slug}`}>{o.label}</a>)}
+      <span class="col-title">Microsoft Fabric</span>
+      <a href="/microsoft-fabric">Fabric overview</a>
+      {offers.map((o) => <a href={`/microsoft-fabric/${o.slug}`}>{o.label}</a>)}
+      {microsoftPages.map((m) => <a href={`/microsoft-fabric/${m.slug}`}>{m.label}</a>)}
     </div>
     <div class="stack gap-8 col">
       <span class="col-title">Company</span>

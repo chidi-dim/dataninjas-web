@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { offers } from '../../data/offers';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights', ({ data }) => !data.draft);
@@ -10,7 +9,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const offer = offers.find((o) => o.slug === d.cta);
+const cta = d.cta;
 const more = (await getCollection('insights', ({ data }) => !data.draft)).filter((p) => p.id !== entry.id).slice(0, 3);
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const articleSchema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString(), author: { '@type': 'Person', name: d.author }, publisher: { '@type': 'Organization', name: 'DataNinjas' } };
@@ -26,10 +25,10 @@ const articleSchema = { '@context': 'https://schema.org', '@type': 'Article', he
 
   <article class="prose" style="padding: 24px 32px 48px">
     <Content />
-    {offer && (
+    {cta && (
       <aside class="inline-cta">
         <span><strong>Want help with this?</strong> We'll talk it through in a free 30‑minute call.</span>
-        <a href={`/services/${offer.slug}`} class="btn btn-gold" style="text-decoration: none">See: {offer.label}</a>
+        <a href={cta.href} class="btn btn-gold" style="text-decoration: none">See: {cta.label}</a>
       </aside>
     )}
   </article>

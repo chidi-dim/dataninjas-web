@@ -2,13 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import CtaBand from './CtaBand.astro';
-import { approach, type Capability } from '../data/capabilities';
+import { approach, services, type Capability } from '../data/capabilities';
 import { offers } from '../data/offers';
 import { getCollection } from 'astro:content';
 
-const { cap: c } = Astro.props as { cap: Capability };
-const related = offers.filter((o) => c.relatedOffers.includes(o.slug));
-const cases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order).slice(0, 2);
+interface Props { cap: Capability; section: 'services' | 'fabric'; relatedOffers?: string[] }
+const { cap: c, section, relatedOffers = [] } = Astro.props;
+const isFabric = section === 'fabric';
+const base = isFabric ? '/microsoft-fabric' : '/services';
+const crumb = isFabric ? 'Microsoft Fabric' : 'Services';
+const related = isFabric ? offers.filter((o) => relatedOffers.includes(o.slug)) : [];
+const relatedServices = isFabric ? [] : services.filter((x) => x.slug !== c.slug).slice(0, 3);
+const allCases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+// Data-services pages only show platform-neutral case studies; Fabric pages show Fabric ones.
+const cases = allCases.filter((k) => (k.data.related?.href ?? '').startsWith(isFabric ? '/microsoft-fabric' : '/services')).slice(0, 2);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -19,8 +26,8 @@ const faqSchema = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <section class="container stack gap-20" style="padding-top: 72px; padding-bottom: 64px; max-width: 1240px">
-    <nav aria-label="Breadcrumb" class="crumbs"><a href="/services">Services</a> <span aria-hidden="true">/</span> <span>{c.label}</span></nav>
-    <p class="eyebrow">~/ services</p>
+    <nav aria-label="Breadcrumb" class="crumbs"><a href={base}>{crumb}</a> <span aria-hidden="true">/</span> <span>{c.label}</span></nav>
+    <p class="eyebrow">~/ {isFabric ? 'microsoft fabric' : 'data services'}</p>
     <h1 class="h1" style="max-width: 860px">{c.title}</h1>
     <p class="lede">{c.lede}</p>
     <div class="row gap-12">
@@ -45,6 +52,15 @@ const faqSchema = {
     </div>
   </section>
 
+  {c.examples && (
+    <section class="container" style="padding-bottom: 80px">
+      <div class="examples">
+        <h2 class="h3" style="font-size: 24px">{c.examples.title}</h2>
+        <ul>{c.examples.items.map((e) => <li>{e}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
   <section class="container stack gap-32" style="padding-bottom: 80px">
     <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">A proven, phased approach</h2>
     <ol class="steps">
@@ -61,7 +77,7 @@ const faqSchema = {
         <ul class="outcomes">{c.outcomes.map((o) => <li><span class="ok"><Icon name="check" size={16} /></span>{o}</li>)}</ul>
       </div>
       <div class="stack gap-12" style="flex: 1 1 340px">
-        <h3 class="h3" style="font-size: 18px">Tools we use</h3>
+        <h3 class="h3" style="font-size: 18px">{c.toolsTitle ?? 'Tools we use'}</h3>
         <div class="row gap-8">{c.tools.map((t) => <span class="pill">{t}</span>)}</div>
       </div>
     </div>
@@ -69,15 +85,30 @@ const faqSchema = {
 
   {related.length > 0 && (
     <section class="container section stack gap-24">
-      <div class="stack gap-12"><p class="eyebrow">~/ fixed‑price ways to start</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Start with a clear scope and price</h2></div>
+      <div class="stack gap-12"><p class="eyebrow">~/ fixed‑price fabric offers</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Start with a clear scope and price</h2></div>
       <div class="grid" style="--min: 300px">
         {related.map((o) => (
-          <a href={`/services/${o.slug}`} class="card offer">
+          <a href={`/microsoft-fabric/${o.slug}`} class="card offer">
             <span class="tag">{o.tag}</span>
             <h3 class="h3">{o.title}</h3>
             <p class="body">{o.summary}</p>
             <span class="price">{o.price}</span>
             <span class="link">{o.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {relatedServices.length > 0 && (
+    <section class="container section stack gap-24">
+      <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Related services</h2>
+      <div class="grid" style="--min: 280px">
+        {relatedServices.map((r) => (
+          <a href={`/services/${r.slug}`} class="card offer">
+            <h3 class="h3" style="font-size: 19px">{r.label}</h3>
+            <p class="body">{r.summary}</p>
+            <span class="link" style="margin-top: auto">Learn more →</span>
           </a>
         ))}
       </div>
@@ -112,6 +143,9 @@ const faqSchema = {
 </Base>
 
 <style>
+  .examples { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .examples ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 32px; font-size: 16px; }
+  .examples li::before { content: '→ '; color: var(--blue); font-weight: 600; }
   .crumbs { font-size: 14px; color: var(--muted); }
   .crumbs a { color: var(--muted); }
   .crumbs a:hover { color: var(--blue); }

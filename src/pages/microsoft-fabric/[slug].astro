@@ -1,0 +1,19 @@
+---
+import OfferPage from '../../components/OfferPage.astro';
+import CapabilityPage from '../../components/CapabilityPage.astro';
+import { offers } from '../../data/offers';
+import { microsoftPages } from '../../data/capabilities';
+
+const relatedFor: Record<string, string[]> = {
+  'power-bi': ['migration', 'data-agents'],
+  purview: ['readiness-assessment', 'data-agents'],
+};
+export function getStaticPaths() {
+  return [
+    ...offers.map((o) => ({ params: { slug: o.slug }, props: { kind: 'offer', offer: o } })),
+    ...microsoftPages.map((c) => ({ params: { slug: c.slug }, props: { kind: 'page', cap: c } })),
+  ];
+}
+const p = Astro.props as any;
+---
+{p.kind === 'offer' ? <OfferPage offer={p.offer} /> : <CapabilityPage cap={p.cap} section="fabric" relatedOffers={relatedFor[p.cap.slug] ?? []} />}

@@ -1,42 +1,49 @@
 ---
 import Logo from './Logo.astro';
 import { offers } from '../data/offers';
-import { capabilities } from '../data/capabilities';
+import { services, microsoftPages } from '../data/capabilities';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const servicesActive = path.startsWith('/services');
-const capLinks = [
-  ...capabilities.map((c) => ({ href: `/services/${c.slug}`, label: c.label })),
-  { href: '/services/data-migration', label: 'Data migration' },
-  { href: '/services/talk-to-your-data', label: 'AI & conversational analytics' },
-];
+const fabricActive = path.startsWith('/microsoft-fabric');
 const nav = [
-  { href: '/microsoft-fabric', label: 'Microsoft Fabric' },
   { href: '/case-studies', label: 'Case studies' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
 ];
 ---
+{!servicesActive && (
 <div class="topbar">
   <div class="container topbar-inner">
     <span><strong>Still on Power BI Premium (P SKU)?</strong> It can't be renewed — you must move to Fabric capacity.</span>
-    <a href="/services/data-migration">See our migration offer →</a>
+    <a href="/microsoft-fabric/migration">See our Fabric migration offer →</a>
   </div>
 </div>
+)}
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="brand" aria-label="DataNinjas home"><Logo height={32} /></a>
     <nav aria-label="Main" class="nav">
       <div class="dd">
-        <a href="/services" class="dd-trigger" aria-current={servicesActive ? 'page' : undefined} aria-haspopup="true">Services <span aria-hidden="true" class="chev">▾</span></a>
+        <a href="/services" class="dd-trigger" aria-current={servicesActive ? 'page' : undefined} aria-haspopup="true">Data services <span aria-hidden="true" class="chev">▾</span></a>
+        <div class="dd-menu dd-one">
+          <div class="dd-col">
+            <span class="dd-title">Data services · any platform</span>
+            {services.map((c) => <a href={`/services/${c.slug}`}>{c.label}</a>)}
+            <a href="/services" class="dd-all">All data services →</a>
+          </div>
+        </div>
+      </div>
+      <div class="dd">
+        <a href="/microsoft-fabric" class="dd-trigger" aria-current={fabricActive ? 'page' : undefined} aria-haspopup="true">Microsoft Fabric <span aria-hidden="true" class="chev">▾</span></a>
         <div class="dd-menu">
           <div class="dd-col">
-            <span class="dd-title">What we do</span>
-            {capLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+            <span class="dd-title">Fixed‑price Fabric offers</span>
+            {offers.map((o) => <a href={`/microsoft-fabric/${o.slug}`}>{o.label}<span class="dd-price">{o.price}</span></a>)}
           </div>
-          <div class="dd-col">
-            <span class="dd-title">Fixed‑price offers</span>
-            {offers.map((o) => <a href={`/services/${o.slug}`}>{o.label}<span class="dd-price">{o.price}</span></a>)}
-            <a href="/services" class="dd-all">All services →</a>
+          <div class="dd-col" style="max-width: 220px">
+            <span class="dd-title">Microsoft stack</span>
+            {microsoftPages.map((m) => <a href={`/microsoft-fabric/${m.slug}`}>{m.label}</a>)}
+            <a href="/microsoft-fabric" class="dd-all">Microsoft Fabric overview →</a>
           </div>
         </div>
       </div>
@@ -61,6 +68,7 @@ const nav = [
   .chev { font-size: 11px; margin-left: 2px; }
   .dd { position: relative; }
   .dd-menu { display: none; position: absolute; top: 100%; left: -24px; margin-top: 10px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 48px -20px rgba(7,7,46,.25); padding: 22px; gap: 40px; min-width: 640px; }
+  .dd-one { min-width: 300px; }
   .dd-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
   .dd:hover .dd-menu, .dd:focus-within .dd-menu { display: flex; }
   .dd-col { display: flex; flex-direction: column; gap: 4px; flex: 1; }

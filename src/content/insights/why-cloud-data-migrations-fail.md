@@ -5,7 +5,7 @@ date: 2026-03-13
 topic: Migration
 author: "[Author name]"
 readMinutes: 6
-cta: data-migration
+cta: { href: "/services/data-migration", label: "Data migration" }
 ---
 
 [PLACEHOLDER — paste the original article text here before launch.]

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { offers } from '../../data/offers';
 
 export async function getStaticPaths() {
   const cases = await getCollection('case-studies', ({ data }) => !data.draft);
@@ -10,7 +9,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const offer = offers.find((o) => o.slug === d.offer);
+const rel = d.related;
 ---
 <Base title={d.title} description={d.summary} ogType="article">
   <section class="container-narrow stack gap-16" style="padding-top: 72px; padding-bottom: 40px">
@@ -48,7 +47,7 @@ const offer = offers.find((o) => o.slug === d.offer);
     <div class="container-narrow section-sm row gap-24" style="align-items: center; justify-content: space-between">
       <div class="stack gap-8" style="max-width: 560px">
         <h2 class="h2" style="font-size: 30px">Facing something similar?</h2>
-        {offer && <p class="body" style="font-size: 16px">This project started with our <a href={`/services/${offer.slug}`} class="link">{offer.label.toLowerCase()}</a> offer.</p>}
+        {rel && <p class="body" style="font-size: 16px">See how we can help: <a href={rel.href} class="link">{rel.label}</a>.</p>}
       </div>
       <a href="/contact" class="btn btn-primary">Book a free call</a>
     </div>

@@ -1,15 +1,10 @@
 ---
-import OfferPage from '../../components/OfferPage.astro';
 import CapabilityPage from '../../components/CapabilityPage.astro';
-import { offers } from '../../data/offers';
-import { capabilities } from '../../data/capabilities';
+import { services } from '../../data/capabilities';
 
 export function getStaticPaths() {
-  return [
-    ...offers.map((o) => ({ params: { slug: o.slug }, props: { kind: 'offer', offer: o } })),
-    ...capabilities.map((c) => ({ params: { slug: c.slug }, props: { kind: 'capability', cap: c } })),
-  ];
+  return services.map((c) => ({ params: { slug: c.slug }, props: { cap: c } }));
 }
-const p = Astro.props as any;
+const { cap } = Astro.props;
 ---
-{p.kind === 'offer' ? <OfferPage offer={p.offer} /> : <CapabilityPage cap={p.cap} />}
+<CapabilityPage cap={cap} section="services" />

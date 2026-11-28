@@ -6,3 +6,7 @@
 /booking            /contact    301
 /book               /contact    301
 /contact-us         /contact    301
+/services/fabric-readiness-assessment  /microsoft-fabric/readiness-assessment  301
+/services/talk-to-your-data            /microsoft-fabric/data-agents           301
+/services/managed-fabric               /microsoft-fabric/managed               301
+/services/power-bi                     /microsoft-fabric/power-bi              301

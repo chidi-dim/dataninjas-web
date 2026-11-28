@@ -1,66 +1,62 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { offers } from '../../data/offers';
-import { capabilities } from '../../data/capabilities';
 import Icon from '../../components/Icon.astro';
-const expertise = [
-  { href: '/microsoft-fabric', title: 'Microsoft Fabric', text: 'Design, implement and optimise end‑to‑end Fabric platforms.', icon: 'layers' },
-  ...capabilities.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon })),
-  { href: '/services/data-migration', title: 'Data migration', text: 'Move from legacy systems and other clouds with no downtime.', icon: 'migrate' },
-  { href: '/services/talk-to-your-data', title: 'AI & conversational analytics', text: 'Let people ask questions in plain English and get trusted answers.', icon: 'chat' },
-];
+import { services, approach } from '../../data/capabilities';
+// Platform-neutral page: name several vendors together, never one on its own.
+const platforms = ['AWS', 'Google Cloud', 'Azure', 'Snowflake', 'Databricks', 'BigQuery', 'Redshift', 'dbt', 'Tableau', 'Looker', 'Power BI', 'Qlik', 'Salesforce', 'SAP'];
 ---
-<Base title="Services" description="Four fixed-price ways to start with Microsoft Fabric and your data — assessment, migration, AI data agents and managed support.">
+<Base title="Data services" description="Vendor-neutral data services: data strategy, engineering, warehousing, migration, analytics, AI and governance — on whichever platform fits.">
   <section class="container stack gap-16" style="padding-top: 80px; padding-bottom: 56px">
-    <p class="eyebrow">~/ services</p>
-    <h1 class="h1" style="max-width: 860px">Four fixed‑price ways to start. Plus everything else data.</h1>
-    <p class="lede" style="max-width: 680px">Pick the offer that matches where you are today. Not sure? Book a free call and we'll point you to the right one — even if it isn't us.</p>
+    <p class="eyebrow">~/ data services</p>
+    <h1 class="h1" style="max-width: 900px">Data services for whatever platform you run.</h1>
+    <p class="lede" style="max-width: 700px">From strategy to pipelines, dashboards and AI — we work across the major clouds and tools, and recommend what fits your business, not what we resell.</p>
+    <div class="row gap-12">
+      <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
+      <a href="/case-studies" class="btn btn-outline">See case studies</a>
+    </div>
   </section>
 
-  <section class="container stack gap-16" style="padding-bottom: 80px">
-    {offers.map((o, i) => (
-      <a href={`/services/${o.slug}`} class:list={['svc', { 'svc-dark': o.featured }]}>
-        <span class="svc-tag">{String(i + 1).padStart(2, '0')} · {o.duration}</span>
-        <div class="stack gap-8 svc-copy">
-          <h2 class="svc-title">{o.title}</h2>
-          <p class="body">{o.summary}</p>
-        </div>
-        <span class="svc-price">{o.price} →</span>
-      </a>
-    ))}
+  <section class="container stack gap-24" style="padding-bottom: 80px">
+    <div class="grid" style="--min: 300px">
+      {services.map((e) => (
+        <a href={`/services/${e.slug}`} class="card exp">
+          <span class="e-ico"><Icon name={e.icon} /></span>
+          <h2 class="h3" style="font-size: 21px">{e.title}</h2>
+          <p class="body">{e.summary}</p>
+          <span class="link" style="margin-top: auto">Learn more →</span>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section class="band">
-    <div class="container section stack gap-32">
-      <div class="stack gap-12"><p class="eyebrow">~/ what we do</p><h2 class="h2" style="font-size: 36px">How we can help</h2></div>
-      <div class="grid" style="--min: 260px">
-        {expertise.map((e) => (
-          <a href={e.href} class="card exp">
-            <span class="e-ico"><Icon name={e.icon} /></span>
-            <h3 class="h3" style="font-size: 19px">{e.title}</h3>
-            <p class="body">{e.text}</p>
-            <span class="link" style="margin-top: auto">Learn more →</span>
-          </a>
-        ))}
+    <div class="container section-sm row gap-48">
+      <div class="stack gap-12" style="flex: 1 1 340px">
+        <p class="eyebrow">~/ vendor‑neutral</p>
+        <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Platforms we work with</h2>
+        <p class="body" style="font-size: 16px">We're not tied to one vendor. We help you get the most from the tools you have — or choose better ones.</p>
+      </div>
+      <div class="row gap-8" style="flex: 1 1 480px; align-content: center">
+        {platforms.map((t) => <span class="pill">{t}</span>)}
       </div>
     </div>
   </section>
 
-  <CtaBand title="Not sure which one fits? Ask us in a 30‑minute call." />
+  <section class="container section stack gap-32">
+    <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">How we work</h2>
+    <ol class="steps">
+      {approach.map((s, i) => (
+        <li><span class="tag">{String(i + 1).padStart(2, '0')}</span><h3 class="h3" style="font-size: 20px">{s.title}</h3><p class="body">{s.text}</p></li>
+      ))}
+    </ol>
+    <p class="body muted" style="font-size: 16px">Every project gets a fixed scope and a fixed quote after a free scoping call — no open‑ended time and materials.</p>
+  </section>
+
+  <CtaBand title="Not sure where to start? Ask us in a 30‑minute call." dark />
 </Base>
 
 <style>
   .e-ico { color: var(--blue); }
   .exp:hover { border-color: var(--blue); }
-  .svc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; color: var(--ink); }
-  .svc:hover { border-color: var(--blue); color: var(--ink); }
-  .svc-dark { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  .svc-dark:hover { color: var(--white); }
-  .svc-dark .body { color: var(--on-ink); }
-  .svc-tag { flex: 0 0 150px; font-family: var(--mono); font-size: 13px; color: var(--blue); }
-  .svc-dark .svc-tag, .svc-dark .svc-price { color: var(--gold); }
-  .svc-copy { flex: 1 1 420px; }
-  .svc-title { font-size: 26px; font-weight: 600; }
-  .svc-price { font-weight: 600; font-size: 15px; color: var(--blue); }
 </style>
