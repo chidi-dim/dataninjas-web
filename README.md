@@ -19,6 +19,9 @@ npm run build    # outputs the finished site to dist/
 | Company details, email, phone, booking link, form endpoint, client names, credentials | `src/data/site.ts` |
 | Founder names, roles, bios, photos, LinkedIn | `src/data/site.ts` (`founders`) |
 | The four offers: copy, prices, deliverables, steps, FAQs | `src/data/offers.ts` |
+| Service pages (engineering, warehousing, Power BI, governance) | `src/data/capabilities.ts` |
+| Microsoft Fabric page | `src/pages/microsoft-fabric.astro` |
+| Privacy, cookie and terms wording | `src/pages/privacy.astro`, `cookies.astro`, `terms.astro` |
 | Blog posts | `src/content/insights/*.md` — one Markdown file per post |
 | Case studies | `src/content/case-studies/*.md` — one Markdown file per case study |
 | Privacy notice | `src/pages/privacy.astro` |

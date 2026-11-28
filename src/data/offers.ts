@@ -27,8 +27,8 @@ export const offers: Offer[] = [
     cta: 'Book the assessment',
     summary: 'We review your data estate, licences and reporting, then hand you a costed Fabric roadmap and capacity sizing.',
     lede: 'Know what Microsoft Fabric will cost, what to move first and what it will take — before you commit a budget.',
-    price: '[fixed fee]',
-    priceNote: '[Optional: credited against a follow‑on project]',
+    price: 'From £5,000',
+    priceNote: 'Fixed fee. Exact price confirmed after a free scoping call.',
     forWho: [
       'Your Power BI Premium, Synapse or SQL Server renewal is coming up',
       'Leadership wants an AI plan and you need the data foundation first',
@@ -62,8 +62,8 @@ export const offers: Offer[] = [
     cta: 'Plan my migration',
     summary: 'Move from on‑prem SQL, legacy warehouses, Synapse or another cloud — to Fabric or wherever fits — with no reporting downtime.',
     lede: 'Move your data and reports off old platforms — onto Fabric or wherever fits — without breaking the reports people rely on.',
-    price: '[from …]',
-    priceNote: 'Fixed quote after a scoping call.',
+    price: 'From £25,000',
+    priceNote: 'Fixed quote after a free scoping call, based on the size of your estate.',
     forWho: [
       'Your Power BI Premium (P SKU) capacity is ending',
       'You need to retire Synapse, on‑prem SQL Server or a legacy warehouse',
@@ -98,8 +98,8 @@ export const offers: Offer[] = [
     cta: 'Start a pilot',
     summary: 'A governed Fabric data agent on one business area — sales, finance or operations — tested with real users and ready to roll out.',
     lede: 'Give managers an AI data agent that answers questions about sales, finance or operations in plain English — on your governed data, with your permissions.',
-    price: '[fixed fee]',
-    priceNote: 'Includes one business area and up to [N] pilot users.',
+    price: 'From £15,000',
+    priceNote: 'Fixed fee for one business area and a pilot group of users.',
     forWho: [
       'Business teams queue for simple reports',
       'You have Copilot and want it to know your numbers',
@@ -135,8 +135,8 @@ export const offers: Offer[] = [
     cta: 'Talk about support',
     summary: 'We monitor pipelines, capacity and cost, fix failures and ship small improvements — your data team on call.',
     lede: 'Keep your data platform healthy without hiring a full team. We watch pipelines, capacity and costs, fix failures and keep improving.',
-    price: '[per month]',
-    priceNote: '[Minimum term and response times]',
+    price: 'From £2,500/month',
+    priceNote: 'Rolling monthly. Scope and response times agreed up front.',
     forWho: [
       'Your data team is small and stretched',
       'Fabric is live but nobody really owns it',

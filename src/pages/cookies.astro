@@ -1,0 +1,10 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+const sections: [string, string, string][] = [
+  ['what', 'What cookies are', '[Short plain-English explanation.]'],
+  ['which', 'Cookies we use', '[List each cookie or tool (e.g. analytics, booking widget), its purpose and how long it lasts.]'],
+  ['choices', 'Your choices', '[How to accept, reject or change cookie preferences, and how to block cookies in a browser.]'],
+  ['changes', 'Changes to this policy', '[How updates are published.]'],
+];
+---
+<LegalPage title="Cookie policy" sections={sections} />

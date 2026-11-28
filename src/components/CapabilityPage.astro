@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import CtaBand from './CtaBand.astro';
+import { approach, type Capability } from '../data/capabilities';
+import { offers } from '../data/offers';
+import { getCollection } from 'astro:content';
+
+const { cap: c } = Astro.props as { cap: Capability };
+const related = offers.filter((o) => c.relatedOffers.includes(o.slug));
+const cases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order).slice(0, 2);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={c.title} description={c.lede}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="container stack gap-20" style="padding-top: 72px; padding-bottom: 64px; max-width: 1240px">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/services">Services</a> <span aria-hidden="true">/</span> <span>{c.label}</span></nav>
+    <p class="eyebrow">~/ services</p>
+    <h1 class="h1" style="max-width: 860px">{c.title}</h1>
+    <p class="lede">{c.lede}</p>
+    <div class="row gap-12">
+      <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
+      <a href="/case-studies" class="btn btn-outline">See case studies</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container section-sm row gap-48">
+      <h2 class="h2" style="flex: 1 1 340px; font-size: clamp(26px, 3vw, 36px)">{c.problemTitle}</h2>
+      <p class="body" style="flex: 1 1 480px; font-size: 17px; line-height: 1.65">{c.problem}</p>
+    </div>
+  </section>
+
+  <section class="container section stack gap-32">
+    <div class="stack gap-12"><p class="eyebrow">~/ what we do</p><h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">Our {c.label.toLowerCase()} capabilities</h2></div>
+    <div class="grid" style="--min: 300px">
+      {c.items.map((i) => (
+        <div class="card"><h3 class="h3" style="font-size: 19px">{i.title}</h3><p class="body">{i.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container stack gap-32" style="padding-bottom: 80px">
+    <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">A proven, phased approach</h2>
+    <ol class="steps">
+      {approach.map((s, i) => (
+        <li><span class="tag">{String(i + 1).padStart(2, '0')}</span><h3 class="h3" style="font-size: 20px">{s.title}</h3><p class="body">{s.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="container section-sm row gap-48">
+      <div class="stack gap-16" style="flex: 1 1 340px">
+        <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">The outcomes</h2>
+        <ul class="outcomes">{c.outcomes.map((o) => <li><span class="ok"><Icon name="check" size={16} /></span>{o}</li>)}</ul>
+      </div>
+      <div class="stack gap-12" style="flex: 1 1 340px">
+        <h3 class="h3" style="font-size: 18px">Tools we use</h3>
+        <div class="row gap-8">{c.tools.map((t) => <span class="pill">{t}</span>)}</div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="container section stack gap-24">
+      <div class="stack gap-12"><p class="eyebrow">~/ fixed‑price ways to start</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Start with a clear scope and price</h2></div>
+      <div class="grid" style="--min: 300px">
+        {related.map((o) => (
+          <a href={`/services/${o.slug}`} class="card offer">
+            <span class="tag">{o.tag}</span>
+            <h3 class="h3">{o.title}</h3>
+            <p class="body">{o.summary}</p>
+            <span class="price">{o.price}</span>
+            <span class="link">{o.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {cases.length > 0 && (
+    <section class="container stack gap-24" style="padding-bottom: 80px">
+      <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Relevant case studies</h2>
+      <div class="grid" style="--min: 320px">
+        {cases.map((k) => (
+          <a href={`/case-studies/${k.id}`} class="card case">
+            <span class="meta">{k.data.sector} · {k.data.serviceLabel}</span>
+            <span class="h3">{k.data.title}</span>
+            <span class="link">Read the case study →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="faq-wrap section stack gap-24">
+      <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">Frequently asked questions</h2>
+      <div class="faq" style="border-top: 1px solid var(--line)">
+        {c.faq.map((f, i) => (<details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`Let's talk about your ${c.label.toLowerCase()}.`} dark />
+</Base>
+
+<style>
+  .crumbs { font-size: 14px; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .crumbs a:hover { color: var(--blue); }
+  .outcomes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
+  .outcomes li { display: flex; gap: 12px; align-items: center; }
+  .ok { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .offer:hover, .case:hover { border-color: var(--blue); }
+  .offer .price { font-family: var(--display); font-size: 20px; font-weight: 600; margin-top: auto; padding-top: 10px; }
+  .faq-wrap { max-width: 900px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  @media (max-width: 640px) { .faq-wrap { padding-left: 20px; padding-right: 20px; } }
+</style>

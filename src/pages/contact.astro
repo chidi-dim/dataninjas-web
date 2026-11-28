@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { offers } from '../data/offers';
-const topics = ['Not sure yet', ...offers.map((o) => o.label), 'Something else'];
+const topics = ['Not sure yet', ...offers.map((o) => o.label), 'Power BI', 'Data governance', 'Something else'];
 const action = site.formEndpoint || `mailto:${site.email}?subject=Call%20request`;
 const method = site.formEndpoint ? 'post' : 'get';
 ---
-<Base title="Book a free call" description="Book a free 30-minute call with a DataNinjas founder. Get a view on scope, cost and timing for your data or Microsoft Fabric project.">
+<Base title="Contact us" description="Talk to a DataNinjas founder. Book a free 30-minute call or send an enquiry about your data or Microsoft Fabric project.">
   <section class="container row gap-48" style="padding-top: 72px; padding-bottom: 96px; align-items: flex-start">
     <div class="stack gap-16" style="flex: 1 1 360px">
-      <p class="eyebrow">~/ book a call</p>
-      <h1 class="h1" style="font-size: clamp(36px, 4.4vw, 48px)">30 minutes. Your data questions answered.</h1>
+      <p class="eyebrow">~/ contact</p>
+      <h1 class="h1" style="font-size: clamp(36px, 4.4vw, 48px)">Let's talk about your data goals.</h1>
+      <p class="lede" style="font-size: 17px">Book a free 30‑minute call with a founder, or send us an enquiry. We reply within one working day.</p>
       <ul class="check-list" style="color: var(--text)">
         <li>✓ Talk to a founder, not a salesperson</li>
         <li>✓ Get a view on scope, cost and timing</li>
@@ -18,8 +19,10 @@ const method = site.formEndpoint ? 'post' : 'get';
         <li>✓ Scheduled in your time zone</li>
       </ul>
       <div class="stack gap-8 contact">
-        <span>Prefer email? <a href={`mailto:${site.email}`} class="link">{site.email}</a></span>
-        {site.phone && <span>Or call <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></span>}
+        <strong style="color: var(--ink)">Other ways to get in touch</strong>
+        <span>Email: <a href={`mailto:${site.email}`} class="link">{site.email}</a></span>
+        {site.linkedin && <span>LinkedIn: <a href={site.linkedin} class="link" rel="noopener">DataNinjas</a></span>}
+        {site.phone && <span>Call: <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></span>}
       </div>
     </div>
 

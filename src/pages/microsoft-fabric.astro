@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { offers } from '../data/offers';
+import { getCollection } from 'astro:content';
+
+const stages = [
+  { title: 'Plan', text: 'Assess your data estate, size capacity and build a costed roadmap.', href: '/services/fabric-readiness-assessment', link: 'Readiness assessment', icon: 'compass' },
+  { title: 'Migrate', text: 'Move from Power BI Premium, Synapse, SQL Server or other clouds without downtime.', href: '/services/data-migration', link: 'Data migration', icon: 'migrate' },
+  { title: 'Innovate', text: 'Put AI data agents on governed data, so people can ask questions in plain English.', href: '/services/talk-to-your-data', link: 'Talk to your data', icon: 'chat' },
+  { title: 'Run', text: 'Keep pipelines, capacity and costs healthy with ongoing expert support.', href: '/services/managed-fabric', link: 'Managed Fabric', icon: 'layers' },
+];
+const faq = [
+  { q: 'What is Microsoft Fabric?', a: 'Microsoft’s all‑in‑one analytics platform. It brings data engineering, warehousing, real‑time data, Power BI and AI together on one shared store called OneLake.' },
+  { q: 'We use Power BI Premium. Do we have to move?', a: 'Yes. Power BI Premium P SKUs can no longer be renewed, so workspaces need to move to a Fabric (F SKU) capacity before your agreement ends.' },
+  { q: 'Is Fabric right for a mid‑sized organisation?', a: 'Often, yes — capacity starts small and scales. Our readiness assessment tells you honestly whether it fits and what it would cost.' },
+  { q: 'Can you work alongside our IT team?', a: 'Yes. Most projects are a mix: we lead the build and train your team so they can own it.' },
+];
+const cases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = cases[0];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Microsoft Fabric consultancy" description="Microsoft Fabric specialists: readiness assessments, migration from Power BI Premium and Synapse, AI data agents and managed Fabric support.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="container stack gap-20" style="padding-top: 72px; padding-bottom: 64px">
+    <p class="eyebrow">~/ microsoft fabric consultancy</p>
+    <h1 class="h1" style="max-width: 900px">Microsoft Fabric, done properly — from first plan to everyday use.</h1>
+    <p class="lede">Plan, migrate and run Microsoft Fabric to bring your data, analytics and AI together on one governed platform.</p>
+    <div class="row gap-12">
+      <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
+      <a href="/services/fabric-readiness-assessment" class="btn btn-outline">Start with an assessment</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container section-sm row gap-48">
+      <div class="stack gap-12" style="flex: 1 1 340px"><p class="eyebrow">~/ why fabric</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">A simpler, more valuable data platform.</h2></div>
+      <p class="body" style="flex: 1 1 480px; font-size: 17px; line-height: 1.65">Fabric replaces a patchwork of separate tools with one platform for pipelines, warehousing, real‑time data, Power BI and AI — all on a single copy of your data in OneLake, with security and governance built in. Fewer moving parts means lower cost, less maintenance and a cleaner foundation for AI.</p>
+    </div>
+  </section>
+
+  <section class="container section stack gap-32">
+    <div class="stack gap-12"><p class="eyebrow">~/ our fabric services</p><h2 class="h2">End‑to‑end support for Microsoft Fabric.</h2></div>
+    <div class="grid" style="--min: 260px">
+      {stages.map((s) => (
+        <a href={s.href} class="card stage">
+          <span class="ico"><Icon name={s.icon} /></span>
+          <h3 class="h3">{s.title}</h3>
+          <p class="body">{s.text}</p>
+          <span class="link" style="margin-top: auto">{s.link} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container stack gap-24" style="padding-bottom: 80px">
+    <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Fixed‑price Fabric offers</h2>
+    <div class="table-wrap">
+      <table class="offers">
+        <thead><tr><th scope="col">Offer</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>
+        <tbody>
+          {offers.map((o) => (
+            <tr><th scope="row">{o.title}</th><td>{o.duration}</td><td class="p">{o.price}</td><td><a href={`/services/${o.slug}`} class="link">Details →</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container section-sm row gap-48">
+      <div class="stack gap-12" style="flex: 1 1 340px"><p class="eyebrow">~/ typical outcomes</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Tangible results for your business.</h2></div>
+      <ul class="outcomes" style="flex: 1 1 480px">
+        <li><span class="ok"><Icon name="check" size={16} /></span>A single, trusted data platform with OneLake</li>
+        <li><span class="ok"><Icon name="check" size={16} /></span>Faster, more cost‑effective analytics</li>
+        <li><span class="ok"><Icon name="check" size={16} /></span>A governed and secure data environment</li>
+        <li><span class="ok"><Icon name="check" size={16} /></span>A strong foundation for AI and Copilot</li>
+      </ul>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="container section">
+      <a href={`/case-studies/${featured.id}`} class="proof">
+        <div class="stack gap-8" style="flex: 1 1 480px">
+          <span class="meta" style="color: var(--gold)">Case study</span>
+          <span class="proof-title">{featured.data.title}</span>
+        </div>
+        <span class="link" style="color: var(--gold)">Read the full case study →</span>
+      </a>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="faq-wrap section stack gap-24">
+      <h2 class="h2" style="font-size: clamp(28px, 3.2vw, 40px)">Fabric questions</h2>
+      <div class="faq" style="border-top: 1px solid var(--line)">
+        {faq.map((f, i) => (<details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Explore how Fabric can work for you." dark />
+</Base>
+
+<style>
+  .stage:hover { border-color: var(--blue); }
+  .ico { color: var(--blue); }
+  .table-wrap { position: relative; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  .offers { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px; }
+  .offers th, .offers td { text-align: left; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .offers thead th { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .offers tbody tr:last-child th, .offers tbody tr:last-child td { border-bottom: 0; }
+  .offers tbody th { font-weight: 600; }
+  .offers .p { font-family: var(--display); font-weight: 600; }
+  .outcomes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
+  .outcomes li { display: flex; gap: 12px; align-items: center; }
+  .ok { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .proof { background: var(--ink); color: var(--white); border-radius: 20px; padding: 40px 44px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; }
+  .proof:hover { color: var(--white); background: var(--ink-2); }
+  .proof-title { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; }
+  .faq-wrap { max-width: 900px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  @media (max-width: 640px) { .faq-wrap { padding-left: 20px; padding-right: 20px; } .proof { padding: 28px 24px; } }
+</style>

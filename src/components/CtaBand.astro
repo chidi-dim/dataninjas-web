@@ -1,6 +1,6 @@
 ---
 interface Props { title: string; button?: string; href?: string; dark?: boolean }
-const { title, button = 'Book a free call', href = '/book', dark = false } = Astro.props;
+const { title, button = 'Book a free call', href = '/contact', dark = false } = Astro.props;
 ---
 <section class={dark ? 'dark' : ''}>
   <div class="container section-sm cta-band">

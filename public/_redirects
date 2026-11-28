@@ -3,4 +3,6 @@
 /updates/*          /insights   301
 /meet-the-team      /about      301
 /careers            /about      301
-/booking            /book       301
+/booking            /contact    301
+/book               /contact    301
+/contact-us         /contact    301

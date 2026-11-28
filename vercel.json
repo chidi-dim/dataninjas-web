@@ -4,6 +4,7 @@
     { "source": "/updates/:id", "destination": "/insights", "permanent": true },
     { "source": "/meet-the-team", "destination": "/about", "permanent": true },
     { "source": "/careers", "destination": "/about", "permanent": true },
-    { "source": "/booking", "destination": "/book", "permanent": true }
+    { "source": "/booking", "destination": "/contact", "permanent": true },
+    { "source": "/book", "destination": "/contact", "permanent": true }
   ]
 }

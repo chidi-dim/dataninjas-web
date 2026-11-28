@@ -1,7 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { offers, otherServices } from '../../data/offers';
+import { offers } from '../../data/offers';
+import { capabilities } from '../../data/capabilities';
+import Icon from '../../components/Icon.astro';
+const expertise = [
+  { href: '/microsoft-fabric', title: 'Microsoft Fabric', text: 'Design, implement and optimise end‑to‑end Fabric platforms.', icon: 'layers' },
+  ...capabilities.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon })),
+  { href: '/services/data-migration', title: 'Data migration', text: 'Move from legacy systems and other clouds with no downtime.', icon: 'migrate' },
+  { href: '/services/talk-to-your-data', title: 'AI & conversational analytics', text: 'Let people ask questions in plain English and get trusted answers.', icon: 'chat' },
+];
 ---
 <Base title="Services" description="Four fixed-price ways to start with Microsoft Fabric and your data — assessment, migration, AI data agents and managed support.">
   <section class="container stack gap-16" style="padding-top: 80px; padding-bottom: 56px">
@@ -25,10 +33,15 @@ import { offers, otherServices } from '../../data/offers';
 
   <section class="band">
     <div class="container section stack gap-32">
-      <h2 class="h2" style="font-size: 36px">Also on the menu</h2>
-      <div class="grid" style="--min: 260px; gap: 28px 32px">
-        {otherServices.map((s) => (
-          <div class="stack gap-8"><h3 class="h3" style="font-size: 18px; font-family: var(--body)">{s.title}</h3><p class="body">{s.text}</p></div>
+      <div class="stack gap-12"><p class="eyebrow">~/ what we do</p><h2 class="h2" style="font-size: 36px">How we can help</h2></div>
+      <div class="grid" style="--min: 260px">
+        {expertise.map((e) => (
+          <a href={e.href} class="card exp">
+            <span class="e-ico"><Icon name={e.icon} /></span>
+            <h3 class="h3" style="font-size: 19px">{e.title}</h3>
+            <p class="body">{e.text}</p>
+            <span class="link" style="margin-top: auto">Learn more →</span>
+          </a>
         ))}
       </div>
     </div>
@@ -38,6 +51,8 @@ import { offers, otherServices } from '../../data/offers';
 </Base>
 
 <style>
+  .e-ico { color: var(--blue); }
+  .exp:hover { border-color: var(--blue); }
   .svc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; color: var(--ink); }
   .svc:hover { border-color: var(--blue); color: var(--ink); }
   .svc-dark { background: var(--ink); border-color: var(--ink); color: var(--white); }

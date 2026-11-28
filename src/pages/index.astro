@@ -3,12 +3,26 @@ import Base from '../layouts/Base.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import ChecklistSignup from '../components/ChecklistSignup.astro';
 import { offers } from '../data/offers';
+import { capabilities } from '../data/capabilities';
+import Icon from '../components/Icon.astro';
 import { site, founders } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const cases = (await getCollection('case-studies', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 2);
+const expertise = [
+  { href: '/microsoft-fabric', title: 'Microsoft Fabric', text: 'Design, implement and optimise end‑to‑end Fabric platforms.', icon: 'layers' },
+  ...capabilities.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon })),
+  { href: '/services/data-migration', title: 'Data migration', text: 'Move from legacy systems and other clouds with no downtime.', icon: 'migrate' },
+  { href: '/services/talk-to-your-data', title: 'AI & conversational analytics', text: 'Let people ask questions in plain English and get trusted answers.', icon: 'chat' },
+];
+const trust = [
+  { icon: 'layers', title: 'Microsoft Fabric specialists' },
+  { icon: 'compass', title: 'Fixed scope, fixed price' },
+  { icon: 'users', title: 'Senior‑led delivery' },
+  { icon: 'shield', title: 'Governance & security built in' },
+];
 const testimonial = (await getCollection('case-studies')).find((c) => c.data.quote && c.data.service === 'ai')?.data.quote;
 ---
 <Base title="DataNinjas">
@@ -19,7 +33,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
       <h1 class="h1">Get your data where it needs to be. Then let your people ask it questions.</h1>
       <p class="lede">We migrate, model and govern data on any platform — and we specialize in Microsoft Fabric, Power BI and Purview, including AI data agents that answer questions in plain English instead of waiting for a report.</p>
       <div class="row gap-12">
-        <a href="/book" class="btn btn-primary">Book a free 30‑min call</a>
+        <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
         <a href="/services" class="btn btn-outline">See fixed‑price offers</a>
       </div>
       <div class="row gap-8">
@@ -43,6 +57,13 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
     </div>
   </section>
 
+
+  <section aria-label="Why DataNinjas" class="band">
+    <ul class="container trust">
+      {trust.map((t) => <li><span class="t-ico"><Icon name={t.icon} size={24} /></span>{t.title}</li>)}
+    </ul>
+  </section>
+
   <ClientStrip />
 
   <!-- WHY NOW -->
@@ -55,6 +76,23 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
       <div class="why"><h3 class="h3">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends — without paying more.</p></div>
       <div class="why"><h3 class="h3">AI needs a clean data foundation</h3><p class="body">Copilot and AI agents are only as good as the data behind them. Fabric and OneLake give them one trusted source.</p></div>
       <div class="why"><h3 class="h3">Governance can't be an afterthought</h3><p class="body">Before anyone chats with company data, Purview classifies and protects what's sensitive. We set that up first.</p></div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="container stack gap-32" style="padding-bottom: 96px">
+    <div class="row gap-16" style="justify-content: space-between; align-items: flex-end">
+      <div class="stack gap-12" style="max-width: 700px"><p class="eyebrow">~/ what we do</p><h2 class="h2">End‑to‑end data expertise.</h2></div>
+      <a href="/services" class="link">View all services →</a>
+    </div>
+    <div class="grid" style="--min: 250px">
+      {expertise.map((e) => (
+        <a href={e.href} class="card exp">
+          <span class="e-ico"><Icon name={e.icon} /></span>
+          <h3 class="h3" style="font-size: 19px">{e.title}</h3>
+          <p class="body">{e.text}</p>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -140,7 +178,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
         </ul>
       </div>
       <div class="stack gap-12" style="flex: 0 1 380px">
-        <a href="/book" class="btn btn-primary" style="min-height: 56px">Book my call →</a>
+        <a href="/contact" class="btn btn-primary" style="min-height: 56px">Book my call →</a>
         <span style="font-size: 14px; color: var(--on-ink-muted)">Or email <a href={`mailto:${site.email}`} style="color: var(--gold)">{site.email}</a></span>
       </div>
     </div>
@@ -164,6 +202,10 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
   .neg { color: #B42318; }
   .src { font-size: 12px; color: var(--muted); }
   .illus { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .trust { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-weight: 600; font-size: 15px; }
+  .trust li { display: flex; align-items: center; gap: 12px; }
+  .t-ico, .e-ico { color: var(--blue); }
+  .exp:hover { border-color: var(--blue); }
   .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
   .why .h3 { font-size: 21px; }
   .offer:hover { border-color: var(--blue); }

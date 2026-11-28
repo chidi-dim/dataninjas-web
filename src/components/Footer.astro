@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import { site } from '../data/site';
 import { offers } from '../data/offers';
+import { capabilities } from '../data/capabilities';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -9,10 +10,17 @@ const year = new Date().getFullYear();
     <div class="stack gap-12 brand-col">
       <a href="/" class="footer-brand" aria-label="DataNinjas home"><Logo variant="dark" height={34} /></a>
       <p>{site.tagline}</p>
-      <a href="/book" class="cta">Book a free call →</a>
+      <a href="/contact" class="cta">Book a free call →</a>
     </div>
     <div class="stack gap-8 col">
       <span class="col-title">Services</span>
+      <a href="/microsoft-fabric">Microsoft Fabric</a>
+      {capabilities.map((c) => <a href={`/services/${c.slug}`}>{c.label}</a>)}
+      <a href="/services/data-migration">Data migration</a>
+      <a href="/services/talk-to-your-data">AI & conversational analytics</a>
+    </div>
+    <div class="stack gap-8 col">
+      <span class="col-title">Offers</span>
       {offers.map((o) => <a href={`/services/${o.slug}`}>{o.label}</a>)}
     </div>
     <div class="stack gap-8 col">
@@ -20,7 +28,7 @@ const year = new Date().getFullYear();
       <a href="/about">About</a>
       <a href="/case-studies">Case studies</a>
       <a href="/insights">Insights</a>
-      <a href="/book">Contact</a>
+      <a href="/contact">Contact</a>
     </div>
     <div class="stack gap-8 col">
       <span class="col-title">Follow</span>
@@ -32,7 +40,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="container footer-bottom">
     <span>© {year} {site.legalName}. All rights reserved.</span>
-    <div class="row gap-20"><a href="/privacy">Privacy notice</a><a href="/privacy#terms">Terms</a></div>
+    <div class="row gap-20"><a href="/privacy">Privacy notice</a><a href="/cookies">Cookie policy</a><a href="/terms">Terms of use</a></div>
   </div>
 </footer>
 
@@ -45,7 +53,7 @@ const year = new Date().getFullYear();
   .footer-brand { color: var(--white) !important; }
   .brand-col p { margin: 0; line-height: 1.6; max-width: 300px; }
   .cta { color: var(--gold) !important; font-weight: 600; font-size: 15px; }
-  .col { flex: 0 1 180px; }
+  .col { flex: 0 1 200px; }
   .col-title { color: var(--white); font-weight: 600; }
   .footer-bottom { padding-top: 20px; padding-bottom: 32px; border-top: 1px solid var(--ink-line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; }
 </style>

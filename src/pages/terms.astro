@@ -1,0 +1,13 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+const sections: [string, string, string][] = [
+  ['about', 'About these terms', `[These terms cover use of the ${site.name} website. Engagements are covered by a separate contract.]`],
+  ['use', 'Using this website', '[Acceptable use.]'],
+  ['content', 'Content and accuracy', '[Content is general information, not professional advice; prices shown are starting prices.]'],
+  ['ip', 'Intellectual property', '[Ownership of site content and logos.]'],
+  ['liability', 'Liability', '[Limitation of liability.]'],
+  ['law', 'Governing law', '[England and Wales, or as advised.]'],
+];
+---
+<LegalPage title="Terms of use" sections={sections} />
