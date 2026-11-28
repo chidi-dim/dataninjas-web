@@ -1,0 +1,9 @@
+// Lets Cloudflare's Workers setup serve the built site. Cloudflare Pages ignores this file.
+{
+  "name": "dataninjas-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
