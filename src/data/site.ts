@@ -30,9 +30,9 @@ export const site = {
     { name: 'Mishcon de Reya', logo: '/logos/mishcon-de-reya.png', ratio: 8.05 },
     { name: 'Nuclear Decommissioning Authority', logo: '/logos/nda.png', ratio: 1.79 },
     { name: 'Morson Group', logo: '/logos/morson.png', ratio: 3.28 },
-    { name: 'National Theatre', logo: '' },
-    { name: 'Department of Health and Social Care', short: 'DHSC', logo: '' },
-    { name: 'Department for Transport', short: 'DfT', logo: '' },
+    { name: 'National Theatre', logo: '/logos/national-theatre.png', ratio: 2.35 },
+    { name: 'Department of Health and Social Care', short: 'DHSC', logo: '/logos/dhsc.png', ratio: 1.23 },
+    { name: 'Department for Transport', short: 'DfT', logo: '/logos/dft.png', ratio: 1.53 },
   ],
   // Add real credentials only once earned, e.g. 'Microsoft Certified: Fabric Analytics Engineer (DP‑600)'. Empty = hidden.
   credentials: [] as string[],
