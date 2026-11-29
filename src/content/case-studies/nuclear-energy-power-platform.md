@@ -15,7 +15,7 @@ order: 2
 
 ## The challenge
 
-Rolls‑Royce SMR was newly set up to develop small modular reactors (SMRs). As a young business, the team had grown fast — and so had its spreadsheets. Activity logs, the supplier list, inventory, customer and stakeholder records, and management reporting all lived in separate Excel files.
+Rolls‑Royce SMR was newly set up to develop small modular reactors (SMRs). As a young business, the team had grown fast, and so had its spreadsheets. Activity logs, the supplier list, inventory, customer and stakeholder records, and management reporting all lived in separate Excel files.
 
 That meant duplicated data, no single version of the truth, version‑control headaches, and hours spent each month stitching files together for reports.
 

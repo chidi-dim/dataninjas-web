@@ -5,6 +5,12 @@ import { services, microsoftPages } from '../data/capabilities';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const servicesActive = path.startsWith('/services');
 const fabricActive = path.startsWith('/microsoft-fabric');
+// Messages in the dark bar at the top. They take turns every few seconds.
+// A message is skipped on the page it links to.
+const announcements = [
+  { lead: 'Still on Power BI Premium (P SKU)?', text: "It can't be renewed, so you must move to Fabric capacity.", href: '/microsoft-fabric/migration', cta: 'See our Fabric migration offer →' },
+  { lead: 'Planning a move to Microsoft Fabric?', text: 'Score your readiness in 10 minutes with our free 25-question checklist.', href: '/fabric-checklist', cta: 'Get the free checklist →' },
+].filter((a) => !path.startsWith(a.href));
 const nav = [
   { href: '/case-studies', label: 'Case studies' },
   { href: '/insights', label: 'Insights' },
@@ -12,10 +18,14 @@ const nav = [
 ];
 ---
 {!servicesActive && (
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span><strong>Still on Power BI Premium (P SKU)?</strong> It can't be renewed — you must move to Fabric capacity.</span>
-    <a href="/microsoft-fabric/migration">See our Fabric migration offer →</a>
+<div class="topbar" data-rotate={announcements.length > 1 ? '' : undefined}>
+  <div class="container topbar-stack">
+    {announcements.map((a, i) => (
+      <div data-slide aria-hidden={i > 0 ? 'true' : undefined} class:list={['topbar-inner', { active: i === 0 }]}>
+        <span><strong>{a.lead}</strong> {a.text}</span>
+        <a href={a.href} tabindex={i > 0 ? -1 : undefined}>{a.cta}</a>
+      </div>
+    ))}
   </div>
 </div>
 )}
@@ -57,6 +67,10 @@ const nav = [
 
 <style>
   .topbar { background: var(--ink); color: var(--on-ink); font-size: 14px; }
+  .topbar-stack { display: grid; }
+  .topbar-inner { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .topbar-inner.active { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .topbar-inner { transition: none; } }
   .topbar-inner { padding-top: 10px; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; align-items: center; text-align: center; }
   .topbar strong { color: var(--white); }
   .topbar a { color: var(--gold); font-weight: 600; }
@@ -84,3 +98,24 @@ const nav = [
     .dd-menu { display: none !important; }
   }
 </style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.topbar[data-rotate]');
+  if (bar) {
+    const slides = Array.from(bar.querySelectorAll<HTMLElement>('[data-slide]'));
+    let i = 0;
+    let paused = false;
+    bar.addEventListener('mouseenter', () => (paused = true));
+    bar.addEventListener('mouseleave', () => (paused = false));
+    bar.addEventListener('focusin', () => (paused = true));
+    bar.addEventListener('focusout', () => (paused = false));
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      const prev = slides[i];
+      i = (i + 1) % slides.length;
+      const next = slides[i];
+      prev.classList.remove('active'); prev.setAttribute('aria-hidden', 'true'); prev.querySelector('a')?.setAttribute('tabindex', '-1');
+      next.classList.add('active'); next.removeAttribute('aria-hidden'); next.querySelector('a')?.removeAttribute('tabindex');
+    }, 7000);
+  }
+</script>

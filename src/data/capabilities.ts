@@ -34,12 +34,12 @@ export const services: Capability[] = [
     label: 'Data strategy & readiness',
     title: 'Data strategy & readiness assessment',
     icon: 'compass',
-    summary: 'Know where your data stands and what to do next — before you spend.',
-    lede: 'Find out how ready your data is for analytics and AI, which platform fits, and what to do first — with a costed, prioritised roadmap.',
+    summary: 'Know where your data stands and what to do next, before you spend.',
+    lede: 'Find out how ready your data is for analytics and AI, which platform fits, and what to do first, with a costed, prioritised roadmap.',
     problemTitle: 'A clear plan before a big spend.',
     problem: 'Organisations are under pressure to “do AI” while their data is scattered, inconsistent and hard to trust. We take an honest look at what you have, compare the options without a sales agenda, and give you a plan you can act on.',
     items: [
-      { title: 'Data estate review', text: 'Sources, pipelines, reports, skills and costs — what works and what doesn’t.' },
+      { title: 'Data estate review', text: 'Sources, pipelines, reports, skills and costs: what works and what doesn’t.' },
       { title: 'Data & AI readiness', text: 'Is your data clean, governed and documented enough for AI? Where are the gaps?' },
       { title: 'Platform selection', text: 'Vendor‑neutral comparison of the platforms that fit your needs and budget.' },
       { title: 'Target architecture', text: 'A practical design for how data should flow, be stored and be used.' },
@@ -61,7 +61,7 @@ export const services: Capability[] = [
     title: 'Data engineering & integration',
     icon: 'pipes',
     summary: 'Reliable pipelines that bring your data together and keep it fresh.',
-    lede: 'Reliable, automated pipelines that bring your data together and keep it fresh — so reports and AI run on numbers people trust.',
+    lede: 'Reliable, automated pipelines that bring your data together and keep it fresh, so reports and AI run on numbers people trust.',
     problemTitle: 'Turn scattered data into one trusted source.',
     problem: 'Most teams have data spread across finance systems, CRMs, spreadsheets and SaaS tools, stitched together by fragile scripts. We replace that with monitored pipelines and a clear raw‑to‑gold structure your team can understand and run.',
     items: [
@@ -76,8 +76,8 @@ export const services: Capability[] = [
     tools: ['Databricks', 'Snowflake', 'dbt', 'Apache Spark', 'Apache Airflow', 'Kafka', 'Fivetran', 'AWS Glue', 'Google Dataflow', 'Azure Data Factory'],
     faq: [
       { q: 'Can you work with our existing sources?', a: 'Yes. We connect to common databases, APIs, SaaS tools and file drops, and build custom connectors where needed.' },
-      { q: 'Which platforms do you build on?', a: 'Whichever fits — Databricks, Snowflake, BigQuery, AWS, Google Cloud or Microsoft. We are not tied to one vendor.' },
-      { q: 'Who looks after the pipelines afterwards?', a: 'Your team, with documentation and training — or us, on a monthly support plan.' },
+      { q: 'Which platforms do you build on?', a: 'Whichever fits: Databricks, Snowflake, BigQuery, AWS, Google Cloud or Microsoft. We are not tied to one vendor.' },
+      { q: 'Who looks after the pipelines afterwards?', a: 'Your team, with documentation and training, or us, on a monthly support plan.' },
     ],
   },
   {
@@ -88,7 +88,7 @@ export const services: Capability[] = [
     summary: 'Warehouses and lakehouses modelled for fast, trusted reporting.',
     lede: 'Design and build a modern warehouse or lakehouse that turns raw data into fast, consistent answers for the whole business.',
     problemTitle: 'One version of the truth.',
-    problem: 'When every report calculates revenue its own way, nobody trusts the numbers. We design a single model with agreed definitions, so finance, sales and operations see the same figures — quickly.',
+    problem: 'When every report calculates revenue its own way, nobody trusts the numbers. We design a single model with agreed definitions, so finance, sales and operations see the same figures, quickly.',
     items: [
       { title: 'Warehouse & lakehouse design', text: 'The right architecture for your volumes, workloads and skills.' },
       { title: 'Dimensional modelling', text: 'Clear facts and dimensions, with shared dates, customers and products.' },
@@ -100,7 +100,7 @@ export const services: Capability[] = [
     outcomes: ['One version of the truth', 'Faster reports and queries', 'Lower, predictable running costs', 'Ready for dashboards and AI'],
     tools: ['Snowflake', 'Databricks', 'Google BigQuery', 'Amazon Redshift', 'PostgreSQL', 'dbt', 'Microsoft Fabric'],
     faq: [
-      { q: 'Warehouse or lakehouse — which do we need?', a: 'It depends on your data, skills and how the data will be used. Often a mix. We recommend based on your situation.' },
+      { q: 'Warehouse or lakehouse: which do we need?', a: 'It depends on your data, skills and how the data will be used. Often a mix. We recommend based on your situation.' },
       { q: 'Can you improve our existing warehouse?', a: 'Yes. We can review, tune and remodel what you have, or plan a move to a new platform.' },
       { q: 'How long does a warehouse take?', a: 'A first business area is usually live in weeks, then we extend it area by area.' },
     ],
@@ -110,8 +110,8 @@ export const services: Capability[] = [
     label: 'Data migration',
     title: 'Data migration & modernisation',
     icon: 'migrate',
-    summary: 'Move data between platforms, clouds and applications — safely.',
-    lede: 'Move your data, pipelines and reports from one platform to another — between clouds, warehouses or business applications — without losing data or breaking reports.',
+    summary: 'Move data between platforms, clouds and applications, safely.',
+    lede: 'Move your data, pipelines and reports from one platform to another (between clouds, warehouses or business applications) without losing data or breaking reports.',
     problemTitle: 'Migrations fail on detail. We sweat it.',
     problem: 'Most migrations overrun because of hidden dependencies, messy data and numbers that don’t match on the other side. We map everything first, run old and new side by side, and prove the numbers match before anyone switches over.',
     items: [
@@ -130,7 +130,7 @@ export const services: Capability[] = [
     tools: ['AWS', 'Google Cloud', 'Azure', 'Snowflake', 'Databricks', 'Salesforce', 'Dynamics 365', 'SAP', 'Oracle'],
     faq: [
       { q: 'Will our reports go down?', a: 'No. Old and new run side by side until the numbers match, then we switch.' },
-      { q: 'Can you migrate CRM and ERP data, not just warehouses?', a: 'Yes — including mapping, cleansing, de‑duplication and testing with your business users.' },
+      { q: 'Can you migrate CRM and ERP data, not just warehouses?', a: 'Yes, including mapping, cleansing, de‑duplication and testing with your business users.' },
       { q: 'How do you prove the numbers match?', a: 'We run reconciliation checks on key measures and share the results before cut‑over.' },
     ],
   },
@@ -140,7 +140,7 @@ export const services: Capability[] = [
     title: 'Analytics & dashboards',
     icon: 'chart',
     summary: 'Dashboards people actually use, built on a clean model.',
-    lede: 'Turn data into clear, trusted dashboards that managers open every day — on the BI tool that suits you, built on a clean model and set up to scale.',
+    lede: 'Turn data into clear, trusted dashboards that managers open every day, on the BI tool that suits you, built on a clean model and set up to scale.',
     problemTitle: 'Reports people trust and actually use.',
     problem: 'Too many reports, slow refreshes and numbers that never match. We rationalise your reporting, rebuild it on a shared model with agreed definitions, and set it up so it stays tidy as you grow.',
     items: [
@@ -166,9 +166,9 @@ export const services: Capability[] = [
     title: 'AI & conversational analytics',
     icon: 'chat',
     summary: 'Let people ask questions in plain English and get trusted answers.',
-    lede: 'Give managers an AI assistant that answers questions about sales, finance or operations in plain English — on your own governed data, respecting who can see what.',
+    lede: 'Give managers an AI assistant that answers questions about sales, finance or operations in plain English, on your own governed data, respecting who can see what.',
     problemTitle: 'Answers in seconds, not a ticket in a queue.',
-    problem: 'Business teams wait days for simple numbers. Conversational analytics lets them ask directly — but only works if the data underneath is clean, well defined and secured. We build both: the foundation and the assistant.',
+    problem: 'Business teams wait days for simple numbers. Conversational analytics lets them ask directly, but only works if the data underneath is clean, well defined and secured. We build both: the foundation and the assistant.',
     items: [
       { title: 'Use‑case selection', text: 'Pick the business area and questions with the biggest payoff.' },
       { title: 'Data preparation', text: 'Clean models and clear definitions the AI can rely on.' },
@@ -192,7 +192,7 @@ export const services: Capability[] = [
     title: 'Data governance & data quality',
     icon: 'shield',
     summary: 'Know what data you have, who can see it, and whether it’s right.',
-    lede: 'Know what data you have, who can see it, where it flows and whether it’s right — so you can open it up to analytics and AI safely.',
+    lede: 'Know what data you have, who can see it, where it flows and whether it’s right, so you can open it up to analytics and AI safely.',
     problemTitle: 'Governance that enables, not blocks.',
     problem: 'AI tools will happily surface sensitive data to the wrong person, and nobody trusts numbers without knowing where they came from. We put practical governance in place so the right data is easy to find and safe to use.',
     items: [
@@ -221,7 +221,7 @@ export const microsoftPages: Capability[] = [
     title: 'Power BI & enterprise reporting',
     icon: 'chart',
     summary: 'Power BI reports on a clean semantic model, plus Premium to Fabric moves.',
-    lede: 'Clear, trusted Power BI dashboards on a clean semantic model — and a smooth move from Power BI Premium to Fabric capacity.',
+    lede: 'Clear, trusted Power BI dashboards on a clean semantic model, and a smooth move from Power BI Premium to Fabric capacity.',
     problemTitle: 'Power BI people trust and actually use.',
     problem: 'Too many reports, slow refreshes and numbers that never match. We rationalise your Power BI estate, rebuild it on shared semantic models, and set up workspaces and capacity so it stays fast and tidy as you grow.',
     items: [
@@ -245,8 +245,8 @@ export const microsoftPages: Capability[] = [
     label: 'Microsoft Purview',
     title: 'Data governance with Microsoft Purview',
     icon: 'shield',
-    summary: 'Classify, protect and catalog Microsoft data — before Copilot touches it.',
-    lede: 'Set up Microsoft Purview so your Fabric, Microsoft 365 and Azure data is labelled, protected and easy to find — ready for Copilot and AI agents.',
+    summary: 'Classify, protect and catalog Microsoft data, before Copilot touches it.',
+    lede: 'Set up Microsoft Purview so your Fabric, Microsoft 365 and Azure data is labelled, protected and easy to find, ready for Copilot and AI agents.',
     problemTitle: 'Make Copilot safe before you switch it on.',
     problem: 'Copilot and Fabric data agents will surface whatever a user can technically reach. We use Purview to find sensitive data, apply labels and policies, and give you lineage and a catalog across your Microsoft estate.',
     items: [

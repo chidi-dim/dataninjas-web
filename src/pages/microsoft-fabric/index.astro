@@ -17,7 +17,7 @@ const stages = [
 const faq = [
   { q: 'What is Microsoft Fabric?', a: 'Microsoft’s all‑in‑one analytics platform. It brings data engineering, warehousing, real‑time data, Power BI and AI together on one shared store called OneLake.' },
   { q: 'We use Power BI Premium. Do we have to move?', a: 'Yes. Power BI Premium P SKUs can no longer be renewed, so workspaces need to move to a Fabric (F SKU) capacity before your agreement ends.' },
-  { q: 'Is Fabric right for a mid‑sized organisation?', a: 'Often, yes — capacity starts small and scales. Our readiness assessment tells you honestly whether it fits and what it would cost.' },
+  { q: 'Is Fabric right for a mid‑sized organisation?', a: 'Often, yes. Capacity starts small and scales. Our readiness assessment tells you honestly whether it fits and what it would cost.' },
   { q: 'Can you work alongside our IT team?', a: 'Yes. Most projects are a mix: we lead the build and train your team so they can own it.' },
 ];
 const cases = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -29,7 +29,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
   <section class="container stack gap-20" style="padding-top: 72px; padding-bottom: 64px">
     <p class="eyebrow">~/ microsoft fabric consultancy</p>
-    <h1 class="h1" style="max-width: 900px">Microsoft Fabric, done properly — from first plan to everyday use.</h1>
+    <h1 class="h1" style="max-width: 900px">Microsoft Fabric, done properly, from first plan to everyday use.</h1>
     <p class="lede">Plan, migrate and run Microsoft Fabric to bring your data, analytics and AI together on one governed platform.</p>
     <div class="row gap-12">
       <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
@@ -41,7 +41,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <section class="band">
     <div class="container section-sm row gap-48">
       <div class="stack gap-12" style="flex: 1 1 340px"><p class="eyebrow">~/ why fabric</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">A simpler, more valuable data platform.</h2></div>
-      <p class="body" style="flex: 1 1 480px; font-size: 17px; line-height: 1.65">Fabric replaces a patchwork of separate tools with one platform for pipelines, warehousing, real‑time data, Power BI and AI — all on a single copy of your data in OneLake, with security and governance built in. Fewer moving parts means lower cost, less maintenance and a cleaner foundation for AI.</p>
+      <p class="body" style="flex: 1 1 480px; font-size: 17px; line-height: 1.65">Fabric replaces a patchwork of separate tools with one platform for pipelines, warehousing, real‑time data, Power BI and AI, all on a single copy of your data in OneLake, with security and governance built in. Fewer moving parts means lower cost, less maintenance and a cleaner foundation for AI.</p>
     </div>
   </section>
 
@@ -63,7 +63,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <section class="container stack gap-32" style="padding-bottom: 80px">
     <div class="stack gap-12"><p class="eyebrow">~/ why now</p><h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">Three reasons Fabric is on your agenda this year.</h2></div>
     <div class="grid" style="--min: 280px">
-      <div class="why"><h3 class="h3" style="font-size: 21px">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends — without paying more.</p></div>
+      <div class="why"><h3 class="h3" style="font-size: 21px">Power BI Premium is retiring</h3><p class="body">P SKUs can't be renewed. Move to the right‑sized Fabric capacity before your agreement ends, without paying more.</p></div>
       <div class="why"><h3 class="h3" style="font-size: 21px">Copilot needs a clean foundation</h3><p class="body">Copilot and Fabric data agents are only as good as the data behind them. OneLake gives them one trusted source.</p></div>
       <div class="why"><h3 class="h3" style="font-size: 21px">Governance before AI</h3><p class="body">Microsoft Purview classifies and protects sensitive data before anyone chats with it. We set that up first.</p></div>
     </div>

@@ -26,7 +26,7 @@ export const offers: Offer[] = [
     duration: '2 weeks',
     cta: 'Book the assessment',
     summary: 'We review your data estate, licences and reporting, then hand you a costed Fabric roadmap and capacity sizing.',
-    lede: 'Know what Microsoft Fabric will cost, what to move first and what it will take — before you commit a budget.',
+    lede: 'Know what Microsoft Fabric will cost, what to move first and what it will take, before you commit a budget.',
     price: 'From £5,000',
     priceNote: 'Fixed fee. Exact price confirmed after a free scoping call.',
     forWho: [
@@ -60,8 +60,8 @@ export const offers: Offer[] = [
     tag: '4–12 weeks',
     duration: '4–12 weeks',
     cta: 'Plan my migration',
-    summary: 'Move from Power BI Premium, Azure Synapse, SQL Server or another cloud to Microsoft Fabric — with no reporting downtime.',
-    lede: 'Move your workspaces, pipelines and warehouses to Microsoft Fabric — from Power BI Premium, Azure Synapse, SQL Server or another cloud — without breaking the reports people rely on.',
+    summary: 'Move from Power BI Premium, Azure Synapse, SQL Server or another cloud to Microsoft Fabric, with no reporting downtime.',
+    lede: 'Move your workspaces, pipelines and warehouses to Microsoft Fabric (from Power BI Premium, Azure Synapse, SQL Server or another cloud) without breaking the reports people rely on.',
     price: 'From £25,000',
     priceNote: 'Fixed quote after a free scoping call, based on the size of your estate.',
     forWho: [
@@ -85,19 +85,19 @@ export const offers: Offer[] = [
     ],
     faq: [
       { q: 'Will our reports go down?', a: 'No. Old and new run side by side until the numbers match, then we switch.' },
-      { q: 'Can you migrate to Fabric from non‑Microsoft platforms?', a: 'Yes — including AWS, Google Cloud, Snowflake, Oracle and on‑premises databases.' },
+      { q: 'Can you migrate to Fabric from non‑Microsoft platforms?', a: 'Yes, including AWS, Google Cloud, Snowflake, Oracle and on‑premises databases.' },
       { q: 'How do you prove the numbers match?', a: 'We run reconciliation checks on key measures and share the results before cut‑over.' },
     ],
   },
   {
     slug: 'data-agents',
     label: 'Fabric data agents',
-    title: '“Talk to your data” — Fabric data agent pilot',
+    title: '“Talk to your data”: Fabric data agent pilot',
     tag: '6 weeks · most popular',
     duration: '6 weeks',
     cta: 'Start a pilot',
-    summary: 'A governed Fabric data agent on one business area — sales, finance or operations — tested with real users and ready to roll out.',
-    lede: 'Give managers a Microsoft Fabric data agent that answers questions about sales, finance or operations in plain English — in Teams or Copilot, on your governed data, with your permissions.',
+    summary: 'A governed Fabric data agent on one business area (sales, finance or operations), tested with real users and ready to roll out.',
+    lede: 'Give managers a Microsoft Fabric data agent that answers questions about sales, finance or operations in plain English, in Teams or Copilot, on your governed data, with your permissions.',
     price: 'From £15,000',
     priceNote: 'Fixed fee for one business area and a pilot group of users.',
     forWho: [
@@ -133,7 +133,7 @@ export const offers: Offer[] = [
     tag: 'monthly',
     duration: 'Rolling monthly',
     cta: 'Talk about support',
-    summary: 'We monitor pipelines, capacity and cost, fix failures and ship small improvements — your data team on call.',
+    summary: 'We monitor pipelines, capacity and cost, fix failures and ship small improvements. Your data team, on call.',
     lede: 'Keep your data platform healthy without hiring a full team. We watch pipelines, capacity and costs, fix failures and keep improving.',
     price: 'From £2,500/month',
     priceNote: 'Rolling monthly. Scope and response times agreed up front.',
@@ -159,7 +159,7 @@ export const offers: Offer[] = [
     faq: [
       { q: 'Is there a minimum term?', a: 'Plans run month to month. We agree the scope and notice period with you up front, in writing.' },
       { q: 'Do you cover out‑of‑hours?', a: 'Standard support runs in UK business hours, with response times agreed in your plan. Extended cover is available on request.' },
-      { q: 'Do you support more than Fabric?', a: 'Yes — Power BI and the wider Azure data services around it.' },
+      { q: 'Do you support more than Fabric?', a: 'Yes, Power BI and the wider Azure data services around it.' },
     ],
   },
 ];

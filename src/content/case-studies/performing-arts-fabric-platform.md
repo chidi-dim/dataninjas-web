@@ -1,12 +1,12 @@
 ---
-title: "National Theatre: an end‑to‑end Microsoft Fabric platform — and an AI data agent"
+title: "National Theatre: an end‑to‑end Microsoft Fabric platform and an AI data agent"
 client: "National Theatre"
 sector: "Arts & culture"
 service: platform
 serviceLabel: "Microsoft Fabric platform"
 year: "Ongoing"
 result: "Microsoft Fabric, from licensing to AI agent"
-summary: "For the National Theatre, we set up Microsoft Fabric from the ground up — licensing, capacity, pipelines, warehousing and dashboards — and are now building a Fabric data agent."
+summary: "For the National Theatre, we set up Microsoft Fabric from the ground up (licensing, capacity, pipelines, warehousing and dashboards) and are now building a Fabric data agent."
 tech: ["Microsoft Fabric", "Data Factory pipelines", "Lakehouse & Warehouse", "Power BI", "Fabric data agents"]
 related: { href: "/microsoft-fabric", label: "Microsoft Fabric" }
 offer: data-agents
@@ -30,4 +30,4 @@ The National Theatre wanted to bring data from ticketing, audiences, memberships
 
 - One governed platform for the organisation's data, instead of many disconnected exports.
 - Dashboards leaders use to make decisions, built on shared, trusted definitions.
-- A clean foundation ready for AI — with a conversational data agent in progress.
+- A clean foundation ready for AI, with a conversational data agent in progress.
