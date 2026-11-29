@@ -14,7 +14,7 @@ const rel = d.related;
 <Base title={d.title} description={d.summary} ogType="article">
   <section class="container-narrow stack gap-16" style="padding-top: 72px; padding-bottom: 40px">
     <a href="/case-studies" class="link">← All case studies</a>
-    <span class="meta">{d.sector} · {d.serviceLabel} · {d.year}</span>
+    <span class="meta">{d.sector} · {d.serviceLabel}{d.year && ` · ${d.year}`}</span>
     <h1 class="h1" style="font-size: clamp(34px, 4.4vw, 52px)">{d.title}</h1>
   </section>
 
@@ -28,9 +28,7 @@ const rel = d.related;
     </section>
   )}
 
-  <section class="container-narrow" style="padding-bottom: 40px">
-    <div class="placeholder" style="height: 380px; border-radius: 18px">[Dashboard screenshot or architecture diagram — anonymized]</div>
-  </section>
+
 
   <article class="prose" style="padding: 24px 32px 32px">
     <Content />

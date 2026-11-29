@@ -1,10 +1,12 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
 const sections: [string, string, string][] = [
-  ['what', 'What cookies are', '[Short plain-English explanation.]'],
-  ['which', 'Cookies we use', '[List each cookie or tool (e.g. analytics, booking widget), its purpose and how long it lasts.]'],
-  ['choices', 'Your choices', '[How to accept, reject or change cookie preferences, and how to block cookies in a browser.]'],
-  ['changes', 'Changes to this policy', '[How updates are published.]'],
+  ['what', 'What cookies are', `<p>Cookies are small files a website stores on your device. Some are needed for a site to work; others track how you use it.</p>`],
+  ['ours', 'Cookies on this website', `<p>Our website does not set any advertising or analytics cookies. Pages are served by our hosting and security provider, Cloudflare, which may set a strictly necessary cookie to protect the site from attacks and abuse. Strictly necessary cookies don't need your consent.</p>`],
+  ['third', 'Booking tool', `<p>When you use the booking calendar on our contact page, the booking provider may set its own cookies to make the calendar work. Those cookies are covered by the provider's own cookie policy.</p>`],
+  ['choices', 'Your choices', `<p>You can block or delete cookies in your browser settings. Blocking strictly necessary cookies may stop parts of the site working.</p>`],
+  ['changes', 'Changes to this policy', `<p>If we add analytics or other non‑essential cookies, we will update this policy and ask for your consent before setting them. Questions: <a href="mailto:${site.email}">${site.email}</a>.</p>`],
 ];
 ---
-<LegalPage title="Cookie policy" sections={sections} />
+<LegalPage title="Cookie policy" updated="29 November 2026" sections={sections} />

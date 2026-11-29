@@ -1,13 +1,16 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
 import { site } from '../data/site';
+const reg = site.companyNumber ? ` (company number ${site.companyNumber})` : '';
 const sections: [string, string, string][] = [
-  ['about', 'About these terms', `[These terms cover use of the ${site.name} website. Engagements are covered by a separate contract.]`],
-  ['use', 'Using this website', '[Acceptable use.]'],
-  ['content', 'Content and accuracy', '[Content is general information, not professional advice; prices shown are starting prices.]'],
-  ['ip', 'Intellectual property', '[Ownership of site content and logos.]'],
-  ['liability', 'Liability', '[Limitation of liability.]'],
-  ['law', 'Governing law', '[England and Wales, or as advised.]'],
+  ['about', 'About these terms', `<p>This website is run by ${site.legalName}${reg}, ${site.address}. By using it, you accept these terms. They cover use of the website only; any work we do for you is covered by a separate written agreement.</p>`],
+  ['use', 'Using this website', `<p>You may use this website for lawful purposes only. You must not try to gain unauthorised access to it, interfere with how it works, or use it to send unsolicited or harmful material.</p>`],
+  ['content', 'Information on this website', `<p>Content on this website is general information, not professional advice for your situation. Prices shown are starting prices; the final price is confirmed in writing after a scoping call. We work to keep information accurate and up to date, but we don't guarantee it is complete or error‑free.</p>`],
+  ['clients', 'Client names', `<p>Organisations named on this website are those our consultants have worked with or for. Naming them does not imply that they endorse DataNinjas.</p>`],
+  ['ip', 'Intellectual property', `<p>The website's content, design and the DataNinjas name and logo belong to us or our licensors. You may view and share pages for personal or internal business use, but not copy or reuse content commercially without permission. Other product names, such as Microsoft, Fabric and Power BI, are trademarks of their owners.</p>`],
+  ['links', 'Links to other websites', `<p>We are not responsible for the content of websites we link to.</p>`],
+  ['liability', 'Liability', `<p>To the extent permitted by law, we are not liable for any loss arising from use of this website or reliance on its content. Nothing in these terms limits liability that cannot be limited by law.</p>`],
+  ['law', 'Governing law', `<p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>`],
 ];
 ---
-<LegalPage title="Terms of use" sections={sections} />
+<LegalPage title="Terms of use" updated="29 November 2026" sections={sections} />

@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { services } from '../data/capabilities';
 const topics = ['Not sure yet', 'Microsoft Fabric', ...services.map((s) => s.label), 'Something else'];
-const action = site.formEndpoint || `mailto:${site.email}?subject=Call%20request`;
-const method = site.formEndpoint ? 'post' : 'get';
+const useW3F = Boolean(site.web3formsKey);
+const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.email}?subject=Call%20request%20from%20website`;
 ---
 <Base title="Contact us" description="Talk to a DataNinjas founder. Book a free 30-minute call or send an enquiry about your data or Microsoft Fabric project.">
   <section class="container row gap-48" style="padding-top: 72px; padding-bottom: 96px; align-items: flex-start">
@@ -21,7 +21,7 @@ const method = site.formEndpoint ? 'post' : 'get';
       <div class="stack gap-8 contact">
         <strong style="color: var(--ink)">Other ways to get in touch</strong>
         <span>Email: <a href={`mailto:${site.email}`} class="link">{site.email}</a></span>
-        {site.linkedin && <span>LinkedIn: <a href={site.linkedin} class="link" rel="noopener">DataNinjas</a></span>}
+        
         {site.phone && <span>Call: <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></span>}
       </div>
     </div>
@@ -30,7 +30,10 @@ const method = site.formEndpoint ? 'post' : 'get';
       {site.bookingUrl ? (
         <iframe src={site.bookingUrl} title="Book a call" loading="lazy" style="width: 100%; min-height: 720px; border: 0"></iframe>
       ) : (
-        <form action={action} method={method} class="stack gap-24">
+        <form action={action} method="post" enctype={useW3F ? undefined : 'text/plain'} class="stack gap-24">
+          {useW3F && <input type="hidden" name="access_key" value={site.web3formsKey} />}
+          {useW3F && <input type="hidden" name="subject" value="New call request from dataninjas.co" />}
+          {useW3F && <input type="hidden" name="redirect" value={`${site.url}/thanks`} />}
           <input type="hidden" name="form" value="call-request" />
           <fieldset class="stack gap-12">
             <legend class="q">1. What do you want to talk about?</legend>

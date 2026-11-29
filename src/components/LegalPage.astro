@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-// TODO: replace every [bracketed] placeholder with reviewed wording before launch.
-interface Props { title: string; sections: [string, string, string][] }
-const { title, sections } = Astro.props;
+// Wording drafted for review. Have it checked by a legal adviser before relying on it.
+interface Props { title: string; updated: string; intro?: string; sections: [string, string, string][] }
+const { title, updated, intro, sections } = Astro.props;
 const others = [['/privacy', 'Privacy notice'], ['/cookies', 'Cookie policy'], ['/terms', 'Terms of use']];
 ---
 <Base title={title}>
@@ -16,15 +16,19 @@ const others = [['/privacy', 'Privacy notice'], ['/cookies', 'Cookie policy'], [
     <article class="stack gap-24" style="flex: 1 1 560px; min-width: 0; font-size: 17px; line-height: 1.7; color: #2A2A40">
       <div class="stack gap-8">
         <h1 class="h1" style="font-size: 48px">{title}</h1>
-        <span class="muted" style="font-size: 14px">Last updated [date]</span>
+        <span class="muted" style="font-size: 14px">Last updated {updated}</span>
+        {intro && <p style="margin: 0">{intro}</p>}
       </div>
       {sections.map(([id, t, body]) => (
-        <section id={id} class="stack gap-8"><h2 style="font-size: 24px">{t}</h2><p style="margin: 0">{body}</p></section>
+        <section id={id} class="stack gap-8 legal"><h2 style="font-size: 24px">{t}</h2><div set:html={body} /></section>
       ))}
     </article>
   </section>
 </Base>
 <style>
+  .legal :global(p) { margin: 0 0 12px; }
+  .legal :global(ul) { margin: 0 0 12px; padding-left: 22px; }
+  .legal :global(li) { margin-bottom: 6px; }
   .toc { flex: 0 1 240px; font-size: 14px; position: sticky; top: 24px; }
   .toc a { color: var(--ink); }
   .toc a[aria-current='page'] { color: var(--blue); font-weight: 600; }

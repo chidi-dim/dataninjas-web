@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ChecklistSignup from '../../components/ChecklistSignup.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const topics = ['All', ...Array.from(new Set(posts.map((p) => p.data.topic)))];
@@ -24,7 +23,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'n
     <div class="grid" style="--min: 340px; gap: 28px">
       {posts.map((p) => (
         <a href={`/insights/${p.id}`} class="post" data-post data-topic={p.data.topic} data-title={p.data.title.toLowerCase()}>
-          <div class="placeholder" style="height: 200px">[cover image]</div>
           <span class="muted" style="font-size: 13px">{p.data.topic} · {fmt(p.data.date)}</span>
           <span class="post-title">{p.data.title}</span>
           <span class="link">Read →</span>
@@ -34,7 +32,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'n
     <p class="muted" data-empty hidden>No articles match. Try another word.</p>
   </section>
 
-  <section class="container" style="padding-top: 40px; padding-bottom: 88px"><ChecklistSignup /></section>
 </Base>
 
 <script>

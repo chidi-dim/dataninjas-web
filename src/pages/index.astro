@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import ClientStrip from '../components/ClientStrip.astro';
-import ChecklistSignup from '../components/ChecklistSignup.astro';
 import { offers } from '../data/offers';
 import { services } from '../data/capabilities';
 import Icon from '../components/Icon.astro';
@@ -156,7 +155,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
     <div class="row gap-20" style="flex: 1 1 520px">
       {founders.map((f) => (
         <div class="card founder">
-          {f.photo ? <img src={f.photo} alt={f.name} width="72" height="72" class="avatar" /> : <span class="avatar placeholder">[photo]</span>}
+          {f.photo ? <img src={f.photo} alt={`Portrait of ${f.name}`} width="72" height="72" class="avatar" /> : <span class="avatar placeholder">[photo]</span>}
           <span class="fname">{f.name}</span>
           <span class="muted" style="font-size: 14px">{f.role}</span>
           {f.linkedin && <a href={f.linkedin} class="link" rel="noopener">LinkedIn →</a>}
@@ -165,7 +164,6 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
     </div>
   </section>
 
-  <section class="container" style="padding-bottom: 96px"><ChecklistSignup /></section>
 
   <!-- BOOK -->
   <section class="dark">

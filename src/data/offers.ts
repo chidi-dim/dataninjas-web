@@ -157,8 +157,8 @@ export const offers: Offer[] = [
       { when: 'Monthly', title: 'Report', text: 'Cost, health and what we did, in one page.' },
     ],
     faq: [
-      { q: 'Is there a minimum term?', a: '[Your minimum term.]' },
-      { q: 'Do you cover out‑of‑hours?', a: '[Your support hours and response times.]' },
+      { q: 'Is there a minimum term?', a: 'Plans run month to month. We agree the scope and notice period with you up front, in writing.' },
+      { q: 'Do you cover out‑of‑hours?', a: 'Standard support runs in UK business hours, with response times agreed in your plan. Extended cover is available on request.' },
       { q: 'Do you support more than Fabric?', a: 'Yes — Power BI and the wider Azure data services around it.' },
     ],
   },

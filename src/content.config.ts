@@ -26,7 +26,7 @@ const caseStudies = defineCollection({
     sector: z.string(),
     service: z.enum(['platform', 'migration', 'ai']),
     serviceLabel: z.string(),
-    year: z.string(),
+    year: z.string().optional(),
     result: z.string(),
     summary: z.string(),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),

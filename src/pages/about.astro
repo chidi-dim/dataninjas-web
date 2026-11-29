@@ -20,7 +20,7 @@ const principles = [
   <section class="container row gap-20" style="padding-bottom: 80px">
     {founders.map((f) => (
       <div class="card person">
-        {f.photo ? <img src={f.photo} alt={f.name} width="140" height="160" class="photo" /> : <div class="photo placeholder">[photo]</div>}
+        {f.photo ? <img src={f.photo} alt={`Portrait of ${f.name}`} width="140" height="140" class="photo" /> : <div class="photo placeholder">[photo]</div>}
         <div class="stack gap-8" style="flex: 1 1 240px">
           <h2 class="pname">{f.name}</h2>
           <span class="muted" style="font-size: 15px">{f.role}</span>
@@ -62,7 +62,7 @@ const principles = [
 
 <style>
   .person { flex: 1 1 480px; padding: 32px; flex-direction: row; flex-wrap: wrap; gap: 24px; }
-  .photo { flex: 0 0 140px; width: 140px; height: 160px; border-radius: 14px; object-fit: cover; }
+  .photo { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
   .pname { font-size: 26px; font-weight: 700; }
   .skill { background: #F1F1EC; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; }
   .principle { border-top: 3px solid var(--blue); padding-top: 16px; }

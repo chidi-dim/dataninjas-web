@@ -19,7 +19,6 @@ const filters = [['all', 'All'], ['platform', 'Fabric platforms'], ['migration',
     <div class="grid" style="--min: 340px">
       {cases.map((c) => (
         <a href={`/case-studies/${c.id}`} class="cs" data-kind={c.data.service}>
-          <div class="placeholder" style="height: 180px; border-radius: 0">[project image or dashboard screenshot]</div>
           <div class="stack gap-12" style="padding: 26px">
             <span class="meta">{c.data.sector} · {c.data.serviceLabel}</span>
             <span class="big-number" style="font-size: 30px">{c.data.result}</span>

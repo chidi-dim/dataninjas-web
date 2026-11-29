@@ -1,14 +1,16 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
 import { site } from '../data/site';
+const reg = site.companyNumber ? `, registered in England and Wales under company number ${site.companyNumber}` : '';
 const sections: [string, string, string][] = [
-  ['who', 'Who we are', `[${site.legalName}, registered address, company number. Contact: ${site.email}.]`],
-  ['what', 'What we collect', '[Details from contact and checklist forms, call notes, website analytics.]'],
-  ['why', 'Why we use it', '[Arranging calls, sending what you asked for, improving the site — and the legal basis for each.]'],
-  ['sharing', 'Who we share it with', '[Service providers such as hosting, email and booking tools.]'],
-  ['keep', 'How long we keep it', '[Retention periods.]'],
-  ['rights', 'Your rights', '[Access, correction, deletion, objection — and how to ask.]'],
-  ['contact', 'Contact and complaints', `[How to contact us at ${site.email}, and how to complain to the ICO.]`],
+  ['who', 'Who we are', `<p>${site.legalName} ("DataNinjas", "we", "us")${reg}. Registered office: ${site.address}.</p><p>We are the controller of the personal data described in this notice. For any privacy question, email <a href="mailto:${site.email}">${site.email}</a>.</p>`],
+  ['what', 'What we collect', `<ul><li><strong>Details you give us</strong> when you contact us, book a call or email us: your name, work email, company, job title, phone number, and anything you choose to tell us.</li><li><strong>Business contact details</strong> from public sources such as company websites and LinkedIn, used for business‑to‑business outreach.</li><li><strong>Correspondence and call notes</strong> from our conversations with you.</li><li><strong>Technical data</strong> such as your IP address and browser type, processed by our hosting provider to deliver and secure the website.</li></ul><p>We do not knowingly collect special category data, and we do not sell personal data.</p>`],
+  ['why', 'How we use it and our legal basis', `<ul><li><strong>To reply to enquiries and arrange calls</strong> — to take steps at your request before a contract, or our legitimate interests in running our business.</li><li><strong>To deliver services to clients</strong> — performance of a contract.</li><li><strong>To contact businesses about our services</strong> — our legitimate interests in promoting our business. You can object at any time, and we will stop.</li><li><strong>To keep the website secure and working</strong> — our legitimate interests.</li><li><strong>To meet legal obligations</strong>, such as accounting and tax records.</li></ul>`],
+  ['sharing', 'Who we share it with', `<p>We use trusted service providers who process data on our behalf, including our email provider, website hosting and security provider (Cloudflare), and our meeting‑booking tool. They may only use your data to provide their service to us.</p><p>Some providers may process data outside the UK. Where they do, we rely on appropriate safeguards such as UK adequacy regulations or the UK International Data Transfer Agreement or Addendum.</p><p>We may also share data with professional advisers, or where required by law.</p>`],
+  ['keep', 'How long we keep it', `<ul><li>Enquiries and outreach records that don't lead to work: up to 2 years after our last contact.</li><li>Client and contract records: 6 years after the work ends, for legal and tax purposes.</li><li>If you ask us not to contact you, we keep a minimal record so that we don't contact you again.</li></ul>`],
+  ['rights', 'Your rights', `<p>Under UK data protection law you can ask to access, correct or delete your data, to restrict or object to how we use it (including objecting to marketing at any time), and to receive a copy in a portable format. To use any of these rights, email <a href="mailto:${site.email}">${site.email}</a>. We will reply within one month.</p>`],
+  ['complaints', 'Complaints', `<p>Please contact us first and we will try to put things right. You also have the right to complain to the UK Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>`],
+  ['changes', 'Changes to this notice', `<p>We may update this notice from time to time. The date at the top shows when it last changed.</p>`],
 ];
 ---
-<LegalPage title="Privacy notice" sections={sections} />
+<LegalPage title="Privacy notice" updated="29 November 2026" intro="This notice explains how DataNinjas collects and uses personal data when you use our website, contact us, or work with us." sections={sections} />

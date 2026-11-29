@@ -1,39 +1,41 @@
 // Edit this file to update company-wide details in one place.
 export const site = {
   name: 'DataNinjas',
-  legalName: 'DataNinjas Ltd', // TODO: confirm legal entity name
+  legalName: 'Data Ninjas Consulting Ltd',
+  companyNumber: '', // TODO: add the Companies House number (UK law requires it on the website)
+  address: '71–75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom',
   url: 'https://dataninjas.co',
   email: 'info@dataninjas.co',
-  phone: '', // TODO: add the phone number to show, e.g. '+44 20 0000 0000'
+  phone: '', // Optional: the phone number to show, e.g. '+44 20 0000 0000'
   tagline: 'Data consultancy. Microsoft Fabric specialists.',
   description:
     'Data consultancy and Microsoft Fabric specialists. We migrate, model and govern data on any platform, and build AI data agents that answer questions in plain English.',
   // Booking: paste your Calendly or Cal.com link. Leave empty to show the built-in request form.
   bookingUrl: '',
-  // Forms: paste a Formspree, HubSpot or similar form endpoint. Leave empty to fall back to email.
-  formEndpoint: '',
-  linkedin: 'https://www.linkedin.com/company/', // TODO: company LinkedIn URL
+  // Forms: paste a Web3Forms access key (free, https://web3forms.com). Leave empty to fall back to email.
+  web3formsKey: '',
+  linkedin: '', // Optional: company LinkedIn page URL
   x: 'https://x.com/dataninjasltd',
-  clients: ['Barclays', 'Lloyds Bank', 'GSK', 'Rolls‑Royce', 'Air France', 'DHSC', 'DfT'], // TODO: confirm permission for each name
+  clients: ['Barclays', 'Lloyds Bank', 'GSK', 'Rolls‑Royce', 'Air France', 'DHSC', 'DfT'],
   // Add real credentials only once earned, e.g. 'Microsoft Certified: Fabric Analytics Engineer (DP‑600)'. Empty = hidden.
   credentials: [] as string[],
 };
 
 export const founders = [
   {
-    name: 'Ashir Sajid',
-    role: 'Co‑founder · Data strategy & delivery',
-    bio: '[Two‑line bio: background, sectors, what he leads on projects.]',
-    skills: ['Data strategy', 'Programme delivery', 'Transformation'],
-    linkedin: '', // TODO
-    photo: '', // TODO: e.g. '/team/ashir.jpg' placed in /public/team/
+    name: 'Chidi Nlewedim',
+    role: 'Co‑founder · Microsoft Fabric & data engineering',
+    bio: 'Chidi designs and builds end‑to‑end data platforms — from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on a large Microsoft Fabric platform for a major UK arts organisation, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
+    skills: ['Microsoft Fabric', 'Data engineering', 'Power BI', 'AI agents'],
+    linkedin: 'https://www.linkedin.com/in/chidi-n-9a3953172',
+    photo: '/team/chidi-nlewedim.jpg',
   },
   {
-    name: 'Chidi Nlewedim',
-    role: 'Co‑founder · Fabric & data engineering',
-    bio: '[Two‑line bio: background, platforms built, certifications.]',
-    skills: ['Microsoft Fabric', 'Data engineering', 'AI & analytics'],
-    linkedin: '', // TODO
-    photo: '', // TODO
+    name: 'Ashir Sajid',
+    role: 'Co‑founder · Data strategy & delivery',
+    bio: 'Ashir leads data strategy and programme delivery. As a principal consultant he has shaped data strategies, run complex delivery programmes and helped organisations including GSK adopt new data platforms and ways of working — keeping projects on track and stakeholders on side.',
+    skills: ['Data strategy', 'Programme delivery', 'Data platforms', 'Business transformation'],
+    linkedin: 'https://www.linkedin.com/in/ashirsajid',
+    photo: '/team/ashir-sajid.jpg',
   },
 ];
