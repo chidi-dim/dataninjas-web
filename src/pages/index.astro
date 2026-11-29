@@ -110,6 +110,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
           <h3 class="h3">{o.title}</h3>
           <p class="body">{o.summary}</p>
           <span class="price">{o.price}</span>
+          {o.promo && <span class="promo">{o.promo}</span>}
           <span class="link">{o.cta} →</span>
         </a>
       ))}
@@ -211,6 +212,8 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
   .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
   .why .h3 { font-size: 21px; }
   .offer:hover { border-color: var(--blue); }
+  .offer .promo { font-size: 13px; font-weight: 600; color: var(--gold-text, #8A6D2B); margin-top: 2px; }
+  .card-dark .promo { color: #D9C08A; }
   .offer .price { font-family: var(--display); font-size: 20px; font-weight: 600; margin-top: auto; padding-top: 10px; }
   .card-dark .link { color: var(--gold); }
   .case { background: var(--paper); padding: 30px; }

@@ -9,6 +9,7 @@ export type Offer = {
   summary: string;
   lede: string;
   price: string;
+  promo?: string;
   priceNote: string;
   forWho: string[];
   deliverables: string[];
@@ -22,13 +23,14 @@ export const offers: Offer[] = [
     slug: 'readiness-assessment',
     label: 'Fabric readiness assessment',
     title: 'Fabric readiness assessment',
-    tag: '2 weeks · start here',
-    duration: '2 weeks',
+    tag: '5 days · start here',
+    duration: '5 days',
     cta: 'Book the assessment',
     summary: 'We review your data estate, licences and reporting, then hand you a costed Fabric roadmap and capacity sizing.',
     lede: 'Know what Microsoft Fabric will cost, what to move first and what it will take, before you commit a budget.',
-    price: 'From £5,000',
-    priceNote: 'Fixed fee. Exact price confirmed after a free scoping call.',
+    price: '£5,000',
+    promo: 'Founding client price: £2,500',
+    priceNote: 'Fixed fee for 5 days. If you go ahead with your migration with us, we credit the assessment fee back.',
     forWho: [
       'Your Power BI Premium, Synapse or SQL Server renewal is coming up',
       'Leadership wants an AI plan and you need the data foundation first',
@@ -43,12 +45,14 @@ export const offers: Offer[] = [
       'A readout session with your leadership',
     ],
     steps: [
-      { when: 'Week 0', title: 'Kick‑off', text: 'Agree scope, get read access, meet stakeholders.' },
-      { when: 'Week 1', title: 'Discovery', text: 'Workshops and a review of your estate and usage.' },
-      { when: 'Week 2', title: 'Roadmap', text: 'Sizing, costs and plan, presented to your team.' },
+      { when: 'Day 1', title: 'Kick‑off', text: 'Agree scope, get read access, meet stakeholders.' },
+      { when: 'Days 2–3', title: 'Discovery', text: 'Workshops and a review of your estate and usage.' },
+      { when: 'Days 4–5', title: 'Roadmap', text: 'Sizing, costs and plan, presented to your team.' },
     ],
     faq: [
       { q: 'How much access do you need?', a: 'Read‑only access to your Power BI and Azure admin views, plus a few hours with the people who own your key reports.' },
+      { q: 'What happens to the fee if we go ahead?', a: 'If you go ahead with your Fabric migration with us, we credit the assessment fee in full against it.' },
+      { q: 'What is the founding client price?', a: 'While we take on our first clients, the assessment is half price: £2,500 instead of £5,000.' },
       { q: 'Do we have to choose Fabric afterwards?', a: 'No. If another platform fits better, we will say so. You keep the roadmap either way.' },
       { q: 'What if we are not on Microsoft today?', a: 'That is fine. We assess what you have and compare the cost and effort of moving.' },
     ],

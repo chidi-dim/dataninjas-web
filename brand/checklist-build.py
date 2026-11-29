@@ -109,7 +109,7 @@ td{{border-top:1px solid #E3E6EC;padding:2.3mm 0;vertical-align:top}}
 <div class="band"><div class="r">0–24</div><div><h3>Foundations first</h3><p>Moving now would mostly move your problems. Start with a data inventory, ownership and agreed definitions, then plan the platform.</p></div></div>
 <p style="margin-top:6mm"><b style="color:#07072E">Look at your lowest section, not just the total.</b> A No on licensing or sensitive data matters more than a No on training, because it can block the whole project.</p>
 <div class="cta"><h3>Want a second opinion?</h3>
-<p>Our <b style="color:#fff">Fabric readiness assessment</b> does this properly, in a fixed-price engagement from £5,000. You get:</p>
+<p>Our <b style="color:#fff">Fabric readiness assessment</b> does this properly in 5 days, for a fixed £5,000 (founding client price: £2,500). If you go ahead with the migration, we credit the fee back. You get:</p>
 <ul><li>A review of your current Power BI and data estate</li><li>A right-sized capacity and cost estimate</li><li>A target design and phased migration plan</li><li>A shortlist of AI data agent use cases</li></ul>
 <p>Or start with a free 30-minute call with a founder.</p>
 <div class="c">dataninjas.co/contact · info@dataninjas.co</div></div>

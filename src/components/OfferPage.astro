@@ -31,6 +31,7 @@ import ChecklistSignup from './ChecklistSignup.astro';
     <aside class="price-box" aria-label="Price and duration">
       <span class="muted-ink">Price</span>
       <span class="price">{o.price}</span>
+      {o.promo && <span class="promo">{o.promo}</span>}
       <span class="note">{o.priceNote}</span>
       <div class="facts">
         <span>Duration: <strong>{o.duration}</strong></span>
@@ -111,6 +112,7 @@ import ChecklistSignup from './ChecklistSignup.astro';
   .price-box { flex: 0 1 340px; min-width: 0; background: var(--ink); color: var(--white); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
   .muted-ink { font-size: 14px; color: var(--on-ink-muted); }
   .price { font-family: var(--display); font-size: 36px; font-weight: 700; }
+  .promo { align-self: flex-start; background: var(--gold, #D9C08A); color: #07072E; font-weight: 600; font-size: 14px; padding: 4px 10px; border-radius: 999px; }
   .note { font-size: 14px; line-height: 1.5; color: var(--on-ink); }
   .facts { border-top: 1px solid var(--ink-line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--on-ink); }
   .facts strong { color: var(--white); }

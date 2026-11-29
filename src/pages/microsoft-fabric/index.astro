@@ -90,7 +90,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <thead><tr><th scope="col">Offer</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>
         <tbody>
           {offers.map((o) => (
-            <tr><th scope="row">{o.title}</th><td>{o.duration}</td><td class="p">{o.price}</td><td><a href={`/microsoft-fabric/${o.slug}`} class="link">Details →</a></td></tr>
+            <tr><th scope="row">{o.title}</th><td>{o.duration}</td><td class="p">{o.price}{o.promo && <span class="promo">{o.promo}</span>}</td><td><a href={`/microsoft-fabric/${o.slug}`} class="link">Details →</a></td></tr>
           ))}
         </tbody>
       </table>
@@ -153,4 +153,5 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .proof-title { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; }
   .faq-wrap { max-width: 900px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
   @media (max-width: 640px) { .faq-wrap { padding-left: 20px; padding-right: 20px; } .proof { padding: 28px 24px; } }
+  .offers .promo { display: block; font-size: 12.5px; font-weight: 600; color: var(--gold-text, #8A6D2B); margin-top: 2px; }
 </style>
