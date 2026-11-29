@@ -44,8 +44,8 @@ const principles = [
   </section>
 
   <section class="container section stack gap-24">
-    <h2 class="h2" style="font-size: 32px">Credentials</h2>
-    <div class="row gap-12">{site.credentials.map((c) => <span class="badge" style="padding: 12px 16px; font-size: 14px">{c}</span>)}</div>
+    <h2 class="h2" style="font-size: 32px">{site.credentials.length > 0 ? 'Credentials and experience' : 'Experience'}</h2>
+    {site.credentials.length > 0 && <div class="row gap-12">{site.credentials.map((c) => <span class="badge" style="padding: 12px 16px; font-size: 14px">{c}</span>)}</div>}
     <p class="body muted">Our consultants have delivered data work for {site.clients.join(' · ')}.</p>
   </section>
 

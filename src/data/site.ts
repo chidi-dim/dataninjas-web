@@ -15,7 +15,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/company/', // TODO: company LinkedIn URL
   x: 'https://x.com/dataninjasltd',
   clients: ['Barclays', 'Lloyds Bank', 'GSK', 'Rolls‑Royce', 'Air France', 'DHSC', 'DfT'], // TODO: confirm permission for each name
-  credentials: ['[Microsoft Partner badge]', '[DP‑600 Fabric Analytics Engineer]', '[DP‑700 Fabric Data Engineer]'],
+  // Add real credentials only once earned, e.g. 'Microsoft Certified: Fabric Analytics Engineer (DP‑600)'. Empty = hidden.
+  credentials: [] as string[],
 };
 
 export const founders = [

@@ -34,7 +34,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <a href="/contact" class="btn btn-primary">Book a free 30‑min call</a>
       <a href="/microsoft-fabric/readiness-assessment" class="btn btn-outline">Start with an assessment</a>
     </div>
-    <div class="row gap-8">{site.credentials.map((c) => <span class="badge">{c}</span>)}</div>
+    {site.credentials.length > 0 && <div class="row gap-8">{site.credentials.map((c) => <span class="badge">{c}</span>)}</div>}
   </section>
 
   <section class="band">
