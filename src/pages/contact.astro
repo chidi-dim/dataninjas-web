@@ -27,9 +27,15 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
     </div>
 
     <div class="panel">
-      {site.bookingUrl ? (
-        <iframe src={site.bookingUrl} title="Book a call" loading="lazy" style="width: 100%; min-height: 720px; border: 0"></iframe>
-      ) : (
+      {site.bookingUrl && (
+        <div class="booking">
+          <h2 class="q" style="margin: 0 0 12px">Pick a time for a free 30-minute call</h2>
+          <iframe src={`${site.bookingUrl}?embed=true&layout=month_view&theme=light`} title="Book a free 30-minute call" loading="lazy"></iframe>
+          <p class="muted" style="margin: 12px 0 0; font-size: 13px">Calendar not loading? <a href={site.bookingUrl} class="link" target="_blank" rel="noopener">Open the booking page</a>.</p>
+          <p class="or"><span>Or send us a message and we'll find a time</span></p>
+        </div>
+      )}
+      {(
         <form action={action} method="post" enctype={useW3F ? undefined : 'text/plain'} class="stack gap-24">
           {useW3F && <input type="hidden" name="access_key" value={site.web3formsKey} />}
           {useW3F && <input type="hidden" name="subject" value="New call request from dataninjas.co" />}
@@ -87,6 +93,9 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
   .opt input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
   .f { flex: 1 1 220px; }
   @media (max-width: 640px) { .panel { padding: 22px; } }
+  .booking iframe { width: 100%; min-height: 700px; border: 0; border-radius: 12px; background: #fff; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 28px 0 24px; color: var(--muted, #6E6E80); font-size: 14px; }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,.12); }
   .hp { position: absolute; left: -9999px; }
   .form-error { margin: 0; color: #B42318; font-size: 14px; }
 </style>

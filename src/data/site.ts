@@ -11,7 +11,7 @@ export const site = {
   description:
     'Data consultancy and Microsoft Fabric specialists. We migrate, model and govern data on any platform, and build AI data agents that answer questions in plain English.',
   // Booking: paste your Calendly or Cal.com link. Leave empty to show the built-in request form.
-  bookingUrl: '',
+  bookingUrl: 'https://cal.com/dataninjas/free-30-min-data-call',
   // Forms: paste a Web3Forms access key (free, https://web3forms.com). Leave empty to fall back to email.
   web3formsKey: '4197cd8b-e8d0-422e-b0a3-354e41fe693d',
   linkedin: '', // Optional: company LinkedIn page URL
