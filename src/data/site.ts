@@ -40,19 +40,19 @@ export const site = {
 
 export const founders = [
   {
-    name: 'Chidi Nlewedim',
-    role: 'Co‑founder · Microsoft Fabric & data engineering',
-    bio: 'Chidi designs and builds end‑to‑end data platforms, from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on the National Theatre’s Microsoft Fabric platform, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
-    skills: ['Microsoft Fabric', 'Data engineering', 'Power BI', 'AI agents'],
-    linkedin: 'https://www.linkedin.com/in/chidi-n-9a3953172',
-    photo: '/team/chidi-nlewedim.jpg',
-  },
-  {
     name: 'Ashir Sajid',
     role: 'Co‑founder · Data strategy & delivery',
     bio: 'Ashir leads data strategy and programme delivery. As a principal consultant he has shaped data strategies, run complex delivery programmes and helped organisations including GSK adopt new data platforms and ways of working, keeping projects on track and stakeholders on side.',
     skills: ['Data strategy', 'Programme delivery', 'Data platforms', 'Business transformation'],
     linkedin: 'https://www.linkedin.com/in/ashirsajid',
     photo: '/team/ashir-sajid.jpg',
+  },
+  {
+    name: 'Chidi Nlewedim',
+    role: 'Co‑founder · Microsoft Fabric & data engineering',
+    bio: 'Chidi designs and builds end‑to‑end data platforms, from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on the National Theatre’s Microsoft Fabric platform, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
+    skills: ['Microsoft Fabric', 'Data engineering', 'Power BI', 'AI agents'],
+    linkedin: 'https://www.linkedin.com/in/chidi-n-9a3953172',
+    photo: '/team/chidi-nlewedim.jpg',
   },
 ];
