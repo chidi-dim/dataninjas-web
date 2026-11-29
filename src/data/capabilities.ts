@@ -1,4 +1,4 @@
-// Page content for /services/<slug> (vendor‑neutral data services) and for the
+// Page content for /services/<slug> (data services on any platform) and for the
 // Microsoft‑specific pages under /microsoft-fabric/<slug>.
 // RULE: the general `services` list must stay platform‑neutral. If a vendor is named,
 // name several (e.g. "Snowflake, Databricks, BigQuery or Microsoft Fabric").
@@ -41,13 +41,13 @@ export const services: Capability[] = [
     items: [
       { title: 'Data estate review', text: 'Sources, pipelines, reports, skills and costs: what works and what doesn’t.' },
       { title: 'Data & AI readiness', text: 'Is your data clean, governed and documented enough for AI? Where are the gaps?' },
-      { title: 'Platform selection', text: 'Vendor‑neutral comparison of the platforms that fit your needs and budget.' },
+      { title: 'Platform selection', text: 'An honest comparison of the platforms that fit your needs and budget.' },
       { title: 'Target architecture', text: 'A practical design for how data should flow, be stored and be used.' },
       { title: 'Roadmap & business case', text: 'Prioritised steps, effort, costs and the value each step unlocks.' },
       { title: 'Operating model', text: 'Who owns what, which skills you need, and when to build or buy.' },
     ],
     outcomes: ['An honest view of your data today', 'A platform choice you can defend', 'A costed, prioritised roadmap', 'Quick wins you can start straight away'],
-    tools: ['Vendor‑neutral', 'Snowflake', 'Databricks', 'Google BigQuery', 'Amazon Redshift', 'Microsoft Fabric'],
+    tools: ['Snowflake', 'Databricks', 'Google BigQuery', 'Amazon Redshift', 'Microsoft Fabric'],
     toolsTitle: 'Platforms we compare',
     faq: [
       { q: 'How long does an assessment take?', a: 'Usually two to three weeks, depending on how many systems and teams are involved.' },
@@ -76,7 +76,7 @@ export const services: Capability[] = [
     tools: ['Databricks', 'Snowflake', 'dbt', 'Apache Spark', 'Apache Airflow', 'Kafka', 'Fivetran', 'AWS Glue', 'Google Dataflow', 'Azure Data Factory'],
     faq: [
       { q: 'Can you work with our existing sources?', a: 'Yes. We connect to common databases, APIs, SaaS tools and file drops, and build custom connectors where needed.' },
-      { q: 'Which platforms do you build on?', a: 'Whichever fits: Databricks, Snowflake, BigQuery, AWS, Google Cloud or Microsoft. We are not tied to one vendor.' },
+      { q: 'Which platforms do you build on?', a: 'Whichever fits: Databricks, Snowflake, BigQuery, AWS, Google Cloud or Microsoft. We recommend what fits your data, skills and budget.' },
       { q: 'Who looks after the pipelines afterwards?', a: 'Your team, with documentation and training, or us, on a monthly support plan.' },
     ],
   },

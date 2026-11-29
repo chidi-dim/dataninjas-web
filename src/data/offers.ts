@@ -63,7 +63,7 @@ export const offers: Offer[] = [
     summary: 'Move from Power BI Premium, Azure Synapse, SQL Server or another cloud to Microsoft Fabric, with no reporting downtime.',
     lede: 'Move your workspaces, pipelines and warehouses to Microsoft Fabric (from Power BI Premium, Azure Synapse, SQL Server or another cloud) without breaking the reports people rely on.',
     price: 'From £25,000',
-    priceNote: 'Fixed quote after a free scoping call, based on the size of your estate.',
+    priceNote: 'Fixed quote for smaller estates. Larger migrations are priced in phases, each with an agreed budget.',
     forWho: [
       'Your Power BI Premium (P SKU) capacity is ending',
       'You need to retire Synapse, on‑prem SQL Server or a legacy warehouse',
