@@ -2,7 +2,7 @@
 export const site = {
   name: 'DataNinjas',
   legalName: 'Data Ninjas Consulting Ltd',
-  companyNumber: '', // TODO: add the Companies House number (UK law requires it on the website)
+  companyNumber: '16876350',
   address: '71–75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom',
   url: 'https://dataninjas.co',
   email: 'info@dataninjas.co',
@@ -16,7 +16,17 @@ export const site = {
   web3formsKey: '',
   linkedin: '', // Optional: company LinkedIn page URL
   x: 'https://x.com/dataninjasltd',
-  clients: ['Barclays', 'Lloyds Bank', 'GSK', 'Rolls‑Royce', 'Air France', 'DHSC', 'DfT'],
+  // Client logos: put each file in /public/logos/ and set `logo`. Without a file the name shows as text.
+  clients: [
+    { name: 'Barclays', logo: '' },
+    { name: 'Lloyds Bank', logo: '' },
+    { name: 'GSK', logo: '' },
+    { name: 'Rolls‑Royce', logo: '' },
+    { name: 'Air France', logo: '' },
+    { name: 'National Theatre', logo: '' },
+    { name: 'Department of Health and Social Care', short: 'DHSC', logo: '' },
+    { name: 'Department for Transport', short: 'DfT', logo: '' },
+  ],
   // Add real credentials only once earned, e.g. 'Microsoft Certified: Fabric Analytics Engineer (DP‑600)'. Empty = hidden.
   credentials: [] as string[],
 };
@@ -25,7 +35,7 @@ export const founders = [
   {
     name: 'Chidi Nlewedim',
     role: 'Co‑founder · Microsoft Fabric & data engineering',
-    bio: 'Chidi designs and builds end‑to‑end data platforms — from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on a large Microsoft Fabric platform for a major UK arts organisation, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
+    bio: 'Chidi designs and builds end‑to‑end data platforms — from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on the National Theatre’s Microsoft Fabric platform, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
     skills: ['Microsoft Fabric', 'Data engineering', 'Power BI', 'AI agents'],
     linkedin: 'https://www.linkedin.com/in/chidi-n-9a3953172',
     photo: '/team/chidi-nlewedim.jpg',

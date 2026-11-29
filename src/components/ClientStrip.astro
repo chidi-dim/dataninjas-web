@@ -1,17 +1,27 @@
 ---
 import { site } from '../data/site';
-// TODO: swap names for logo images in /public/logos/ once permission is confirmed.
+type Client = { name: string; short?: string; logo: string };
+const clients = site.clients as Client[];
 ---
 <section aria-label="Clients" class="band">
   <div class="container strip">
     <p class="muted label">Our consultants have delivered data work for</p>
     <ul class="names">
-      {site.clients.map((c) => <li>{c}</li>)}
+      {clients.map((c) => (
+        <li>
+          {c.logo
+            ? <img src={c.logo} alt={c.name} class="logo-img" loading="lazy" />
+            : <span title={c.name}>{c.short ?? c.name}</span>}
+        </li>
+      ))}
     </ul>
   </div>
 </section>
 <style>
   .strip { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
   .label { margin: 0; font-size: 14px; max-width: 240px; }
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 36px; font-family: var(--display); font-weight: 600; font-size: 19px; color: #7A7A8C; }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; font-family: var(--display); font-weight: 600; font-size: 19px; color: #7A7A8C; }
+  /* Logos are shown in one muted grey so mixed brand colours sit together; full colour on hover. */
+  .logo-img { height: 30px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1) opacity(.65); transition: filter .2s; }
+  .logo-img:hover { filter: none; }
 </style>

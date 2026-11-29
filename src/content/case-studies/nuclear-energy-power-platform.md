@@ -1,12 +1,12 @@
 ---
-title: "From spreadsheets to apps and live reporting for a new nuclear energy business"
-client: "New nuclear energy business"
+title: "Rolls‑Royce SMR: from spreadsheets to apps and live reporting"
+client: "Rolls‑Royce SMR"
 sector: "Energy · Nuclear"
 service: platform
 serviceLabel: "Power Apps & Power BI"
 
 result: "Spreadsheets replaced with apps and live dashboards"
-summary: "A newly formed business ran its logs, supplier list, CRM and reporting in Excel. We moved it onto Power Apps for data entry and Power BI for reporting."
+summary: "Rolls‑Royce SMR, a newly formed business building small modular reactors, ran its logs, supplier list, CRM and reporting in Excel. We moved it onto Power Apps for data entry and Power BI for reporting."
 tech: ["Power Apps", "Power BI", "Microsoft 365"]
 related: { href: "/microsoft-fabric/power-bi", label: "Power BI & reporting" }
 offer: readiness-assessment
@@ -15,7 +15,7 @@ order: 2
 
 ## The challenge
 
-As a newly set‑up business developing small modular reactors, the team had grown fast — and so had its spreadsheets. Activity logs, the supplier list, inventory, customer and stakeholder records, and management reporting all lived in separate Excel files.
+Rolls‑Royce SMR was newly set up to develop small modular reactors (SMRs). As a young business, the team had grown fast — and so had its spreadsheets. Activity logs, the supplier list, inventory, customer and stakeholder records, and management reporting all lived in separate Excel files.
 
 That meant duplicated data, no single version of the truth, version‑control headaches, and hours spent each month stitching files together for reports.
 
