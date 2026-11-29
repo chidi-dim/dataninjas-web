@@ -34,6 +34,7 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
           {useW3F && <input type="hidden" name="access_key" value={site.web3formsKey} />}
           {useW3F && <input type="hidden" name="subject" value="New call request from dataninjas.co" />}
           {useW3F && <input type="hidden" name="redirect" value={`${site.url}/thanks`} />}
+          {useW3F && <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />}
           <input type="hidden" name="form" value="call-request" />
           <fieldset class="stack gap-12">
             <legend class="q">1. What do you want to talk about?</legend>
@@ -66,6 +67,7 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
             <label class="field" for="bk-m">Anything we should know? (optional)<textarea id="bk-m" class="input" name="message" rows="3"></textarea></label>
           </fieldset>
           <button type="submit" class="btn btn-primary" style="min-height: 54px">Request my call</button>
+          <p class="form-error" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href={`mailto:${site.email}`} class="link">{site.email}</a>.</p>
           <p class="muted" style="margin: 0; font-size: 13px">We'll reply within one working day with times. We use your details only to arrange this call. See our <a href="/privacy">privacy notice</a>.</p>
         </form>
       )}
@@ -85,4 +87,29 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
   .opt input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
   .f { flex: 1 1 220px; }
   @media (max-width: 640px) { .panel { padding: 22px; } }
+  .hp { position: absolute; left: -9999px; }
+  .form-error { margin: 0; color: #B42318; font-size: 14px; }
 </style>
+
+<script>
+  // Send the form in the background so visitors stay on our site, then show /thanks.
+  const form = document.querySelector<HTMLFormElement>('form[action*="web3forms"]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const err = form.querySelector<HTMLElement>('.form-error');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    if (err) err.hidden = true;
+    try {
+      const data = Object.fromEntries(new FormData(form) as any);
+      delete (data as any).redirect;
+      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || 'failed');
+      window.location.href = '/thanks';
+    } catch {
+      if (err) err.hidden = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'Request my call'; }
+    }
+  });
+</script>

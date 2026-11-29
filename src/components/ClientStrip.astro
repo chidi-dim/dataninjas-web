@@ -1,27 +1,42 @@
 ---
 import { site } from '../data/site';
-type Client = { name: string; short?: string; logo: string };
+type Client = { name: string; short?: string; logo: string; ratio?: number };
 const clients = site.clients as Client[];
+// Optical sizing: give every logo roughly the same visual area, so wide wordmarks
+// and square marks look balanced next to each other.
+const AREA = 3000;
+const size = (ratio = 1) => {
+  const h = Math.round(Math.min(46, Math.max(18, Math.sqrt(AREA / ratio))));
+  return { h, w: Math.round(h * ratio) };
+};
 ---
 <section aria-label="Clients" class="band">
   <div class="container strip">
     <p class="muted label">Our consultants have delivered data work for</p>
     <ul class="names">
-      {clients.map((c) => (
-        <li>
-          {c.logo
-            ? <img src={c.logo} alt={c.name} class="logo-img" loading="lazy" />
-            : <span title={c.name}>{c.short ?? c.name}</span>}
-        </li>
-      ))}
+      {clients.map((c) => {
+        const s = size(c.ratio);
+        return (
+          <li>
+            {c.logo
+              ? <img src={c.logo} alt={c.name} title={c.name} width={s.w} height={s.h} class="logo-img" loading="lazy" decoding="async" />
+              : <span title={c.name}>{c.short ?? c.name}</span>}
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>
 <style>
-  .strip { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
-  .label { margin: 0; font-size: 14px; max-width: 240px; }
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; font-family: var(--display); font-weight: 600; font-size: 19px; color: #7A7A8C; }
-  /* Logos are shown in one muted grey so mixed brand colours sit together; full colour on hover. */
-  .logo-img { height: 30px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1) opacity(.65); transition: filter .2s; }
+  .strip { padding-top: 36px; padding-bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .label { margin: 0; font-size: 14px; }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 44px; font-family: var(--display); font-weight: 600; font-size: 17px; color: #9A9AA8; max-width: 1040px; }
+  .names li { display: flex; align-items: center; }
+  /* One muted grey so mixed brand colours sit together; full colour on hover. */
+  .logo-img { display: block; object-fit: contain; filter: grayscale(1) contrast(1.1) opacity(.62); transition: filter .2s; }
   .logo-img:hover { filter: none; }
+  @media (max-width: 640px) {
+    .names { gap: 18px 28px; }
+    .logo-img { transform: scale(.85); }
+  }
 </style>

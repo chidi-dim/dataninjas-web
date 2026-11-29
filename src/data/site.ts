@@ -13,16 +13,23 @@ export const site = {
   // Booking: paste your Calendly or Cal.com link. Leave empty to show the built-in request form.
   bookingUrl: '',
   // Forms: paste a Web3Forms access key (free, https://web3forms.com). Leave empty to fall back to email.
-  web3formsKey: '',
+  web3formsKey: '4197cd8b-e8d0-422e-b0a3-354e41fe693d',
   linkedin: '', // Optional: company LinkedIn page URL
   x: 'https://x.com/dataninjasltd',
   // Client logos: put each file in /public/logos/ and set `logo`. Without a file the name shows as text.
   clients: [
-    { name: 'Barclays', logo: '' },
-    { name: 'Lloyds Bank', logo: '' },
-    { name: 'GSK', logo: '' },
-    { name: 'Rolls‑Royce', logo: '' },
-    { name: 'Air France', logo: '' },
+    { name: 'Barclays', logo: '/logos/barclays.png', ratio: 2.44 },
+    { name: 'Lloyds Bank', logo: '/logos/lloyds-bank.png', ratio: 1.85 },
+    { name: 'GSK', logo: '/logos/gsk.png', ratio: 1.16 },
+    { name: 'Unilever', logo: '/logos/unilever.png', ratio: 0.91 },
+    { name: 'Rolls‑Royce SMR', logo: '/logos/rolls-royce-smr.png', ratio: 1.69 },
+    { name: 'Air France', logo: '/logos/air-france.png', ratio: 11.43 },
+    { name: 'NBCUniversal', logo: '/logos/nbcuniversal.png', ratio: 1.97 },
+    { name: 'Discovery', logo: '/logos/discovery.png', ratio: 1.0 },
+    { name: 'Virgin Money', logo: '/logos/virgin-money.png', ratio: 1.0 },
+    { name: 'Mishcon de Reya', logo: '/logos/mishcon-de-reya.png', ratio: 8.05 },
+    { name: 'Nuclear Decommissioning Authority', logo: '/logos/nda.png', ratio: 1.79 },
+    { name: 'Morson Group', logo: '/logos/morson.png', ratio: 3.28 },
     { name: 'National Theatre', logo: '' },
     { name: 'Department of Health and Social Care', short: 'DHSC', logo: '' },
     { name: 'Department for Transport', short: 'DfT', logo: '' },
