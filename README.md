@@ -47,14 +47,20 @@ The site is plain static files, so any static host works. Recommended: **Cloudfl
 
 Old URLs from the previous site (`/updates`, `/meet-the-team`, `/careers`, `/booking`) redirect to the new pages via `public/_redirects` (Netlify, Cloudflare) or `vercel.json` (Vercel).
 
-## Point dataninjas.co at the new site (GoDaddy)
+## Point dataninjas.co at the new site
 
-Do this only after the preview looks right.
+The site runs on Cloudflare Workers. A Workers custom domain needs Cloudflare to run the domain's DNS, so the nameservers move from GoDaddy to Cloudflare. The domain stays registered (and paid for) at GoDaddy, and email stays on Microsoft 365.
 
-1. In the host, add the custom domains `dataninjas.co` and `www.dataninjas.co`. It will show the exact DNS records to create.
-2. In GoDaddy → My Products → DNS for dataninjas.co, replace the existing **A** and **CNAME (www)** records with the ones the host gives you.
-3. **Do not change or delete the MX, TXT (SPF/DKIM/DMARC) or other email records.** Those keep info@dataninjas.co working.
-4. Wait for DNS to update (minutes to a few hours). The host issues the HTTPS certificate automatically.
+1. Cloudflare → Add a domain → `dataninjas.co` → Free plan. Check the scanned DNS records include the email records below, set to **DNS only** (grey cloud):
+   - MX `@` → `dataninjas-co.mail.protection.outlook.com` (priority 0)
+   - TXT `@` → `NETORG18928020.onmicrosoft.com`
+   - TXT `@` → `v=spf1 include:secureserver.net -all`
+   - CNAME `autodiscover` → `autodiscover.outlook.com`
+   - plus anything else on GoDaddy's DNS page (DKIM `selector1/2._domainkey`, `_dmarc`, etc.)
+2. GoDaddy → dataninjas.co → DNS → Nameservers → Change → enter Cloudflare's two nameservers. Turn DNSSEC off first if it is on.
+3. Wait for Cloudflare's "dataninjas.co is now active" email.
+4. In Cloudflare DNS, delete the old website records (A `@` → `216.198.79.193` and CNAME `www` → Vercel).
+5. Workers & Pages → dataninjas-web → Settings → Domains & Routes → Add → Custom domain: `dataninjas.co`, then again for `www.dataninjas.co`. HTTPS is automatic.
 
 ## Before launch checklist
 
