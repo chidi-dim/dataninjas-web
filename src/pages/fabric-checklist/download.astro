@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+const pdf = '/downloads/DataNinjas-Fabric-Readiness-Checklist.pdf';
+---
+<Base title="Your Fabric readiness checklist" noindex>
+  <section class="container stack gap-24 wrap">
+    <span class="mono-eyebrow">~/ download ready</span>
+    <h1 class="h1" style="font-size: clamp(34px, 4.6vw, 52px)">Here's your checklist.</h1>
+    <p class="lede">Thanks. Your copy of the Fabric readiness checklist is ready to download. Print it or fill it in on screen, then add up your score on the last page.</p>
+    <div class="row gap-12">
+      <a href={pdf} class="btn btn-primary" download>Download the PDF</a>
+      <a href={pdf} class="btn btn-outline" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <div class="next stack gap-12">
+      <h2 class="h3" style="font-size: 22px; margin: 0">Scored lower than you hoped?</h2>
+      <p class="body" style="margin: 0">That's normal, and it's exactly what the checklist is for. Talk it through with a founder in a free 30-minute call, or see our fixed-price readiness assessment.</p>
+      <div class="row gap-12">
+        <a href="/contact" class="btn btn-ink">Book a free call</a>
+        <a href="/microsoft-fabric/readiness-assessment" class="link" style="align-self: center">Fabric readiness assessment →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .wrap { padding-top: 80px; padding-bottom: 96px; max-width: 760px; }
+  .mono-eyebrow { font-family: var(--mono); font-size: 14px; color: var(--gold-text); }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--text); margin: 0; }
+  .next { margin-top: 32px; background: var(--sand); border-radius: 20px; padding: 32px; }
+</style>

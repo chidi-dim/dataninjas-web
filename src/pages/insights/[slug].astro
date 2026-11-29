@@ -13,6 +13,7 @@ const cta = d.cta;
 const more = (await getCollection('insights', ({ data }) => !data.draft)).filter((p) => p.id !== entry.id).slice(0, 3);
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const articleSchema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString(), author: { '@type': 'Person', name: d.author }, publisher: { '@type': 'Organization', name: 'DataNinjas' } };
+import ChecklistSignup from '../../components/ChecklistSignup.astro';
 ---
 <Base title={d.title} description={d.description} ogType="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -32,6 +33,8 @@ const articleSchema = { '@context': 'https://schema.org', '@type': 'Article', he
       </aside>
     )}
   </article>
+
+  <section class="container" style="padding-bottom: 72px"><ChecklistSignup /></section>
 
   {more.length > 0 && (
     <section class="band">

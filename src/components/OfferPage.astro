@@ -12,6 +12,7 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: o.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+import ChecklistSignup from './ChecklistSignup.astro';
 ---
 <Base title={o.title.replace(/[“”]/g, '')} description={o.lede}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -94,6 +95,8 @@ const faqSchema = {
     <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px); max-width: 640px">Ready to talk it through? 30 minutes, no sales pitch.</h2>
     <a href="/contact" class="btn btn-primary">{o.cta}</a>
   </section>
+
+  <section class="container" style="padding-bottom: 64px"><ChecklistSignup title="Not ready to talk yet? Start with the free checklist" /></section>
 
   <section class="container stack gap-16" style="padding-bottom: 80px">
     <span class="muted" style="font-size: 14px; font-weight: 600">Other Microsoft Fabric offers</span>

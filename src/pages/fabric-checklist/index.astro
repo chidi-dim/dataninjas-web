@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChecklistSignup from '../../components/ChecklistSignup.astro';
+const sections = [
+  ['Licensing & capacity', 'Power BI licences, P SKU renewals, sizing Fabric capacity, who owns the cost.'],
+  ['Your data today', 'Sources, owners, which reports are actually used, spreadsheets acting as systems.'],
+  ['Architecture & engineering', 'Target design, documentation, environments and what happens to existing pipelines.'],
+  ['Governance & security', 'Sensitive data, role-based access, agreed definitions, sharing rules.'],
+  ['People & skills', 'Who owns the platform after go-live, training, business sign-off.'],
+  ['AI readiness', 'Whether your data is ready for Copilot and AI data agents, and your AI policy.'],
+];
+---
+<Base title="Free Microsoft Fabric readiness checklist" description="25 questions to answer before you migrate to Microsoft Fabric or switch on AI data agents, with a simple score that tells you what to do next.">
+  <section class="container hero">
+    <div class="stack gap-20 copy">
+      <span class="mono-eyebrow">~/ fabric-readiness-checklist</span>
+      <h1 class="h1" style="font-size: clamp(36px, 5vw, 56px)">Are you ready for Microsoft Fabric?</h1>
+      <p class="lede">A free, 5-page checklist: 25 questions to answer before you migrate to Fabric or switch on AI data agents. Score yourself in 10–15 minutes and see exactly where the gaps are.</p>
+      <a href="#get" class="btn btn-primary" style="align-self: flex-start">Get the free checklist</a>
+    </div>
+    <div class="previews" aria-hidden="true">
+      <img src="/downloads/checklist-inside.jpg" alt="" class="p2" width="420" height="594" />
+      <img src="/downloads/checklist-cover.jpg" alt="" class="p1" width="420" height="594" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container section-sm stack gap-32">
+      <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">What's inside</h2>
+      <div class="grid" style="--min: 300px; gap: 20px">
+        {sections.map(([t, d], i) => (
+          <div class="card stack gap-8">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3" style="font-size: 20px; margin: 0">{t}</h3>
+            <p class="body muted" style="margin: 0">{d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="body" style="max-width: 720px; margin: 0">Each question scores Yes, Partly or No. Your total out of 50 tells you whether you're <strong>ready to move</strong>, <strong>ready with gaps</strong>, or need to <strong>fix the foundations first</strong>.</p>
+    </div>
+  </section>
+
+  <section id="get" class="container" style="padding-top: 72px; padding-bottom: 88px; scroll-margin-top: 90px">
+    <ChecklistSignup title="Get the checklist" />
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .mono-eyebrow { font-family: var(--mono); font-size: 14px; color: var(--gold-text); }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--text); margin: 0; max-width: 560px; }
+  .previews { position: relative; height: 460px; }
+  .previews img { position: absolute; width: 300px; height: auto; border-radius: 8px; box-shadow: 0 20px 50px rgba(7,7,46,.18); }
+  .p1 { left: 0; top: 20px; transform: rotate(-4deg); }
+  .p2 { right: 0; top: 0; transform: rotate(4deg); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .num { font-family: var(--mono); color: var(--blue); font-size: 13px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .previews { height: 320px; max-width: 420px; }
+    .previews img { width: 210px; }
+  }
+</style>

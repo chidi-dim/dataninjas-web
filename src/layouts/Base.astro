@@ -8,8 +8,9 @@ interface Props {
   title: string;
   description?: string;
   ogType?: string;
+  noindex?: boolean;
 }
-const { title, description = site.description, ogType = 'website' } = Astro.props;
+const { title, description = site.description, ogType = 'website', noindex = false } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const orgSchema = {
@@ -30,6 +31,7 @@ const orgSchema = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#07072E" />

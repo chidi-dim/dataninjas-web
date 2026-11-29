@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ChecklistSignup from '../../components/ChecklistSignup.astro';
 import { offers } from '../../data/offers';
 import { microsoftPages } from '../../data/capabilities';
 import { site } from '../../data/site';
@@ -129,6 +130,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
+  <section class="container" style="padding-top: 72px; padding-bottom: 72px"><ChecklistSignup /></section>
   <CtaBand title="Explore how Fabric can work for you." dark />
 </Base>
 

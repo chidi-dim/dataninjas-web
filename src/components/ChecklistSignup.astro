@@ -1,26 +1,65 @@
 ---
 import { site } from '../data/site';
-const action = site.formEndpoint || `mailto:${site.email}?subject=Fabric%20readiness%20checklist`;
-const method = site.formEndpoint ? 'post' : 'get';
+interface Props { title?: string }
+const { title = 'Free: the Fabric readiness checklist' } = Astro.props;
+const useW3F = Boolean(site.web3formsKey);
+const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.email}?subject=Fabric%20readiness%20checklist`;
 ---
 <div class="signup">
   <div class="stack gap-8 copy">
-    <h2 class="h3 signup-title">Free: the Fabric readiness checklist</h2>
-    <p class="body">25 questions to answer before you migrate or switch on AI agents. Takes 10 minutes.</p>
+    <span class="eyebrow">~/ free download</span>
+    <h2 class="h3 signup-title">{title}</h2>
+    <p class="body">25 questions to answer before you migrate to Fabric or switch on AI data agents, with a simple score that tells you what to do next. Takes 10–15 minutes.</p>
   </div>
-  <form class="signup-form" action={action} method={method}>
-    <input type="hidden" name="form" value="checklist" />
-    <label class="field grow" for="cl-email">Work email
-      <input id="cl-email" class="input" type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+  <form class="signup-form checklist-form" action={action} method="post" enctype={useW3F ? undefined : 'text/plain'}>
+    {useW3F && <input type="hidden" name="access_key" value={site.web3formsKey} />}
+    {useW3F && <input type="hidden" name="subject" value="Checklist download: Fabric readiness checklist" />}
+    {useW3F && <input type="hidden" name="redirect" value={`${site.url}/fabric-checklist/download`} />}
+    {useW3F && <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />}
+    <input type="hidden" name="form" value="fabric-checklist" />
+    <label class="field grow">First name
+      <input class="input" name="name" required autocomplete="given-name" />
     </label>
-    <button class="btn btn-ink" type="submit">Send me the checklist</button>
+    <label class="field grow">Work email
+      <input class="input" type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+    </label>
+    <button class="btn btn-ink" type="submit">Get the checklist</button>
+    <p class="fine">We'll occasionally follow up about Fabric. No spam, and you can tell us to stop at any time. See our <a href="/privacy">privacy notice</a>.</p>
+    <p class="form-error" role="alert" hidden>Sorry, that didn't send. Please try again.</p>
   </form>
 </div>
 <style>
   .signup { background: var(--sand); border-radius: 20px; padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
-  .copy { flex: 1 1 400px; }
-  .signup-title { font-size: 30px; font-weight: 700; }
-  .signup-form { flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
-  .grow { flex: 1 1 220px; }
-  @media (max-width: 640px) { .signup { padding: 28px 22px; } }
+  .copy { flex: 1 1 380px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--gold-text); }
+  .signup-title { font-size: 30px; font-weight: 700; margin: 0; }
+  .signup-form { flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .grow { flex: 1 1 180px; }
+  .fine { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .form-error { flex-basis: 100%; margin: 0; color: #B42318; font-size: 14px; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 640px) { .signup { padding: 28px 22px; } .signup-form .btn { width: 100%; } }
 </style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.checklist-form[action*="web3forms"]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const err = form.querySelector<HTMLElement>('.form-error');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (err) err.hidden = true;
+      try {
+        const data: Record<string, unknown> = Object.fromEntries(new FormData(form) as any);
+        delete data.redirect;
+        data.page = window.location.pathname;
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error('failed');
+        window.location.href = '/fabric-checklist/download';
+      } catch {
+        if (err) err.hidden = false;
+        if (btn) { btn.disabled = false; btn.textContent = 'Get the checklist'; }
+      }
+    });
+  });
+</script>
