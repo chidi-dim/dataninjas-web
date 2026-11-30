@@ -1,28 +1,31 @@
 ---
-title: "Unilever: workforce data for a cost programme"
+title: "Unilever: the data behind a major cost programme"
 client: "Unilever"
 sector: "Consumer goods"
 service: ai
-serviceLabel: "Analytics & reporting"
-result: "Trusted workforce data behind a major cost programme"
-summary: "Unilever ran a large cost programme that reshaped its workforce. We provided the workforce data and reporting that leaders used to plan and track it."
-tech: ["Power BI", "Data analysis"]
-related: { href: "/services/analytics-dashboards", label: "Analytics & dashboards" }
+serviceLabel: "Data engineering & analytics"
+result: "Pipelines and tracking behind a major cost programme"
+summary: "Unilever ran a large cost programme across its organisation. We built the data pipelines and analysis that showed where savings could be made, by department and role, and tracked the programme as it progressed."
+tech: ["Data pipelines", "Data modelling", "Analytics & reporting"]
+related: { href: "/services/data-engineering", label: "Data engineering & integration" }
 order: 7
-draft: true
 ---
 
 ## The challenge
 
-Unilever launched a significant cost programme, including major changes to its workforce. Decisions of that size need accurate, up‑to‑date data on roles, costs and organisation structure, and leaders need to see progress as the programme moves.
+Unilever launched a significant cost programme across the organisation. Decisions of that size depend on accurate, current data about the workforce and its costs: who sits where, what each department costs, and how that changes as the programme moves.
+
+That data sat in several systems. Pulling it together by hand was slow, hard to repeat and easy to get wrong, at exactly the point where leaders needed numbers they could rely on.
 
 ## What we did
 
-- Brought together workforce and cost data from across the organisation.
-- Cleaned and reconciled it so leaders could trust the numbers.
-- Built reporting to plan the changes and track progress against the programme's targets.
+- Built **data pipelines** to extract workforce and cost data from the source systems automatically, instead of relying on manual exports.
+- Cleaned and joined the data into one consistent model of departments, roles and costs.
+- Built analysis that showed **where savings could be made**, by department and by role, so leaders could see where changes were needed and where they were not.
+- Built reporting to **track the programme against its targets** as decisions were made and carried out.
 
 ## The result
 
-- One reliable view of workforce and cost data for the programme's leaders.
-- Progress reporting that kept the programme on track.
+- One trusted, regularly refreshed view of workforce and cost data for the programme's leaders.
+- Decisions based on evidence, department by department, rather than broad assumptions.
+- Progress tracked against targets throughout the programme.
