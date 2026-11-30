@@ -10,7 +10,7 @@ summary: "Rolls‑Royce SMR, a newly formed business building small modular reac
 tech: ["Power Apps", "Power BI", "Microsoft 365"]
 related: { href: "/microsoft-fabric/power-bi", label: "Power BI & reporting" }
 offer: readiness-assessment
-order: 2
+order: 5
 ---
 
 ## The challenge
