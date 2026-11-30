@@ -7,35 +7,40 @@ const useW3F = Boolean(site.web3formsKey);
 const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.email}?subject=Call%20request%20from%20website`;
 ---
 <Base title="Contact us" description="Talk to a DataNinjas founder. Book a free 30-minute call or send an enquiry about your data or Microsoft Fabric project.">
-  <section class="container row gap-48" style="padding-top: 72px; padding-bottom: 96px; align-items: flex-start">
-    <div class="stack gap-16" style="flex: 1 1 360px">
-      <p class="eyebrow">~/ contact</p>
-      <h1 class="h1" style="font-size: clamp(36px, 4.4vw, 48px)">Let's talk about your data goals.</h1>
-      <p class="lede" style="font-size: 17px">Book a free 30‑minute call with a founder, or send us an enquiry. We reply within one working day.</p>
-      <ul class="check-list" style="color: var(--text)">
+  <section class="container" style="padding-top: 72px; padding-bottom: 96px">
+    <div class="intro">
+      <div class="stack gap-16">
+        <p class="eyebrow">~/ contact</p>
+        <h1 class="h1" style="font-size: clamp(36px, 4.4vw, 48px)">Let's talk about your data goals.</h1>
+        <p class="lede" style="font-size: 17px">Talk to a founder about your data or Microsoft Fabric project. Choose whichever option suits you.</p>
+      </div>
+      <ul class="ticks">
         <li>✓ Talk to a founder, not a salesperson</li>
         <li>✓ Get a view on scope, cost and timing</li>
         <li>✓ Leave with next steps, whether or not you hire us</li>
         <li>✓ Scheduled in your time zone</li>
       </ul>
-      <div class="stack gap-8 contact">
-        <strong style="color: var(--ink)">Other ways to get in touch</strong>
-        <span>Email: <a href={`mailto:${site.email}`} class="link">{site.email}</a></span>
-        
-        {site.phone && <span>Call: <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></span>}
-      </div>
     </div>
 
-    <div class="panel">
+    <div class="options">
       {site.bookingUrl && (
-        <div class="booking">
-          <h2 class="q" style="margin: 0 0 12px">Pick a time for a free 30-minute call</h2>
+        <div class="panel">
+          <div class="opt-head">
+            <span class="badge">Option 1</span>
+            <h2 class="opt-title">Book a call now</h2>
+            <p class="muted opt-sub">Pick a time that suits you and get an instant confirmation with a Zoom link.</p>
+          </div>
           <iframe src={`${site.bookingUrl}?embed=true&layout=month_view&theme=light`} title="Book a free 30-minute call" loading="lazy"></iframe>
           <p class="muted" style="margin: 12px 0 0; font-size: 13px">Calendar not loading? <a href={site.bookingUrl} class="link" target="_blank" rel="noopener">Open the booking page</a>.</p>
-          <p class="or"><span>Or send us a message and we'll find a time</span></p>
         </div>
       )}
-      {(
+      {site.bookingUrl && <div class="or" aria-hidden="true"><span>or</span></div>}
+      <div class="panel">
+        <div class="opt-head">
+          <span class="badge">{site.bookingUrl ? 'Option 2' : 'Request a call'}</span>
+          <h2 class="opt-title">Send us a request</h2>
+          <p class="muted opt-sub">Tell us what you need and we'll email you times within one working day.</p>
+        </div>
         <form action={action} method="post" enctype={useW3F ? undefined : 'text/plain'} class="stack gap-24">
           {useW3F && <input type="hidden" name="access_key" value={site.web3formsKey} />}
           {useW3F && <input type="hidden" name="subject" value="New call request from dataninjas.co" />}
@@ -74,30 +79,46 @@ const action = useW3F ? 'https://api.web3forms.com/submit' : `mailto:${site.emai
           </fieldset>
           <button type="submit" class="btn btn-primary" style="min-height: 54px">Request my call</button>
           <p class="form-error" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href={`mailto:${site.email}`} class="link">{site.email}</a>.</p>
-          <p class="muted" style="margin: 0; font-size: 13px">We'll reply within one working day with times. We use your details only to arrange this call. See our <a href="/privacy">privacy notice</a>.</p>
+          <p class="muted" style="margin: 0; font-size: 13px">We use your details only to arrange this call. See our <a href="/privacy">privacy notice</a>.</p>
         </form>
-      )}
+      </div>
     </div>
+
+    <p class="contact">Prefer email? Write to <a href={`mailto:${site.email}`} class="link">{site.email}</a>{site.phone && <> or call <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link">{site.phone}</a></>}.</p>
   </section>
 </Base>
 
 <style>
-  .contact { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; color: var(--text); }
-  .panel { flex: 1 1 560px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+  .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; margin-bottom: 40px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 16px; color: var(--text); }
+  .options { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: start; }
+  .panel { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .opt-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .badge { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; }
+  .opt-title { margin: 0; font-size: 22px; line-height: 1.2; color: var(--ink); }
+  .opt-sub { margin: 0; font-size: 14px; }
+  .or { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 40px; color: var(--muted, #6E6E80); font-size: 13px; font-weight: 600; text-transform: uppercase; }
+  .or::before, .or::after { content: ''; width: 1px; flex: 1; background: rgba(0,0,0,.12); }
+  .or span { padding: 6px 0; }
+  .contact { margin: 28px 0 0; font-size: 15px; color: var(--text); text-align: center; }
   fieldset { border: 0; margin: 0; padding: 0; }
   .q { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px; }
   .opt { position: relative; }
   .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .opt span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--white); color: var(--ink); border: 1px solid var(--line-2); }
+  .opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--white); color: var(--ink); border: 1px solid var(--line-2); }
   .opt input:checked + span { background: var(--ink); color: var(--white); border-color: var(--ink); }
   .opt input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .f { flex: 1 1 220px; }
-  @media (max-width: 640px) { .panel { padding: 22px; } }
-  .booking iframe { width: 100%; min-height: 700px; border: 0; border-radius: 12px; background: #fff; }
-  .or { display: flex; align-items: center; gap: 12px; margin: 28px 0 24px; color: var(--muted, #6E6E80); font-size: 14px; }
-  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,.12); }
+  .f { flex: 1 1 200px; }
+  .panel iframe { width: 100%; min-height: 760px; border: 0; border-radius: 12px; background: #fff; display: block; }
   .hp { position: absolute; left: -9999px; }
   .form-error { margin: 0; color: #B42318; font-size: 14px; }
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: 1fr; gap: 24px; }
+    .options { grid-template-columns: 1fr; }
+    .or { flex-direction: row; padding: 0; }
+    .or::before, .or::after { width: auto; height: 1px; }
+  }
+  @media (max-width: 640px) { .panel { padding: 20px; } }
 </style>
 
 <script>
