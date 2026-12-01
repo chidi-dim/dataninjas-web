@@ -52,7 +52,7 @@ export const founders = [
     role: 'Co‑founder · Microsoft Fabric & data engineering',
     bio: 'Chidi designs and builds end‑to‑end data platforms, from capacity and licensing through pipelines, warehousing and dashboards to AI data agents. He currently leads data engineering on the National Theatre’s Microsoft Fabric platform, and brings deep experience across data engineering, analytics, data science and the Microsoft data stack.',
     skills: ['Microsoft Fabric', 'Data engineering', 'Power BI', 'AI agents'],
-    linkedin: 'https://www.linkedin.com/in/chidi-n-9a3953172',
+    linkedin: 'https://www.linkedin.com/in/chidinlewedim',
     photo: '/team/chidi-nlewedim.jpg',
   },
 ];

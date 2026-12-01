@@ -7,8 +7,21 @@ const principles = [
   ['Honest advice', 'Fabric is our specialism, but we recommend what fits.'],
   ['You own it after', "Documentation and training, so your team isn't stuck with us."],
 ];
+const peopleSchema = founders.map((f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: f.name,
+  jobTitle: f.role.replace('‑', '-'),
+  description: f.bio,
+  image: `${site.url}${f.photo}`,
+  url: `${site.url}/about`,
+  worksFor: { '@type': 'Organization', name: 'DataNinjas', url: site.url },
+  sameAs: f.linkedin ? [f.linkedin] : [],
+  knowsAbout: f.skills,
+}));
 ---
 <Base title="About" description="DataNinjas is a data consultancy founded by two senior consultants with 20+ years inside enterprise data teams.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(peopleSchema)} />
   <section class="container row gap-48" style="padding-top: 80px; padding-bottom: 64px; align-items: flex-end">
     <div class="stack gap-16" style="flex: 1 1 560px">
       <p class="eyebrow">~/ about us</p>
