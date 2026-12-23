@@ -1,0 +1,50 @@
+---
+// "How we work" delivery model: four steps plus the principles behind every project.
+const steps = [
+  { n: '01', title: 'Free 30-minute call', text: 'Talk to a founder about where you are and what you need. You leave with a view on scope, cost and timing.', tag: 'Day 1' },
+  { n: '02', title: 'Fixed scope and price', text: 'A short assessment or written proposal: what we will deliver, by when, and for how much. No open-ended day rates.', tag: 'Week 1' },
+  { n: '03', title: 'Senior-led build', text: 'The founders design and build it themselves, in your own tenant, with a working demo every week.', tag: 'Weeks 2 to 12' },
+  { n: '04', title: 'Handover and support', text: 'Documentation, training and a clean handover to your team. Optional managed support if you want us to stay on.', tag: 'Go-live' },
+];
+const principles = ['Senior people only', 'Fixed price where we can', 'Built in your tenant, your data stays yours', 'Governed and documented by design', 'No lock-in'];
+---
+<section class="container section stack gap-32" aria-labelledby="hww">
+  <div class="stack gap-12" style="max-width: 720px">
+    <p class="eyebrow">~/ how we work</p>
+    <h2 class="h2" id="hww">From first call to go-live, with the same senior people throughout.</h2>
+  </div>
+  <ol class="hww">
+    {steps.map((s) => (
+      <li class="hww-step">
+        <span class="hww-n">{s.n}</span>
+        <span class="hww-tag">{s.tag}</span>
+        <h3 class="h3 hww-t">{s.title}</h3>
+        <p class="body">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+  <ul class="hww-p">
+    {principles.map((p) => <li>✓ {p}</li>)}
+  </ul>
+</section>
+<style>
+  .hww { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .hww-step { position: relative; padding: 28px 24px 24px; background: var(--white); border: 1px solid var(--line); margin-left: -1px; display: flex; flex-direction: column; gap: 10px; }
+  .hww-step:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
+  .hww-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .hww-step:last-child .body { color: var(--on-ink); }
+  .hww-step:not(:last-child)::after { content: ''; position: absolute; right: -9px; top: 38px; width: 16px; height: 16px; background: var(--white); border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg); z-index: 1; }
+  .hww-n { font-family: var(--mono); font-size: 14px; color: var(--blue); font-weight: 600; }
+  .hww-step:last-child .hww-n { color: var(--gold); }
+  .hww-tag { position: absolute; top: 26px; right: 24px; font-size: 12px; font-weight: 600; color: var(--gold-text); background: #F6F0E2; border-radius: 999px; padding: 3px 10px; }
+  .hww-step:last-child .hww-tag { background: rgba(217,192,138,.15); color: var(--gold); }
+  .hww-t { font-size: 20px; margin-top: 4px; }
+  .hww-p { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+  .hww-p li { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--blue-soft); border-radius: 999px; padding: 8px 14px; }
+  @media (max-width: 900px) {
+    .hww { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hww-step, .hww-step:first-child, .hww-step:last-child { border-radius: var(--radius); margin-left: 0; }
+    .hww-step::after { display: none; }
+  }
+  @media (max-width: 560px) { .hww { grid-template-columns: 1fr; } }
+</style>

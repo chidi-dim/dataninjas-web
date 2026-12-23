@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import CaseDiagram from '../../components/CaseDiagram.astro';
 
 export async function getStaticPaths() {
   const cases = await getCollection('case-studies', ({ data }) => !data.draft);
@@ -29,6 +30,7 @@ const rel = d.related;
   )}
 
 
+  <CaseDiagram id={entry.id} />
 
   <article class="prose" style="padding: 24px 32px 32px">
     <Content />

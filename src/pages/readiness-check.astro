@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+// 8 questions, each scored 0 to 2. Runs entirely in the browser: nothing is sent or stored.
+const qs = [
+  { area: 'Licensing & cost', q: 'Do you know what you spend on Power BI, Synapse or SQL Server today, and when it renews?', o: ['No idea', 'Roughly', 'Yes, to the pound'], tip: 'Pin down your current licence and capacity costs and renewal dates. This is the baseline any Fabric business case is measured against.' },
+  { area: 'Data sources', q: 'Do you have a list of your data sources and who owns each one?', o: ['No', 'Partly, in people’s heads', 'Yes, documented'], tip: 'List every source system and give each one an owner. Migrations stall on data nobody owns.' },
+  { area: 'Reporting', q: 'Do you know which of your reports are actually used?', o: ['No', 'For the main ones', 'Yes, we track usage'], tip: 'Check report usage before you move anything. Most estates can retire a third of their reports.' },
+  { area: 'Definitions', q: 'Do teams agree on key numbers such as revenue, customers or headcount?', o: ['Rarely', 'Mostly', 'Yes, one agreed definition'], tip: 'Agree the definitions of your top 10 metrics first. Without them, a new platform reproduces the same arguments faster.' },
+  { area: 'Spreadsheets', q: 'How much of your reporting depends on spreadsheets maintained by hand?', o: ['Most of it', 'Some of it', 'Very little'], tip: 'Find the spreadsheets acting as systems. They are usually the quickest wins in a migration.' },
+  { area: 'Security & governance', q: 'Do you know where sensitive data lives and who can access it?', o: ['Not really', 'For some systems', 'Yes, with role-based access'], tip: 'Map sensitive data and access before you centralise it. Fabric and Purview make this easier, but only if you plan it.' },
+  { area: 'Ownership & skills', q: 'Who will own and run the platform after go-live?', o: ['Not decided', 'Someone, part-time', 'A named team with time for it'], tip: 'Name a platform owner and plan training early. A platform without an owner drifts within months.' },
+  { area: 'AI readiness', q: 'Is your data clean and governed enough for Copilot or an AI data agent to answer questions reliably?', o: ['No', 'For one area', 'Yes, for our main data'], tip: 'Start AI on one well-governed area, such as sales. An AI agent is only as trustworthy as the data under it.' },
+];
+---
+<Base title="Microsoft Fabric readiness check" description="Answer 8 quick questions and get an instant Microsoft Fabric readiness score, with the gaps to fix first. Free, takes 2 minutes, nothing is stored.">
+  <section class="container-narrow stack gap-16" style="padding-top: 72px; padding-bottom: 32px">
+    <p class="eyebrow">~/ fabric-readiness-check</p>
+    <h1 class="h1" style="font-size: clamp(34px, 4.6vw, 54px)">How ready are you for Microsoft Fabric?</h1>
+    <p class="lede" style="max-width: 680px">8 quick questions, an instant score and the gaps to fix first. It takes about 2 minutes, and nothing you enter leaves your browser.</p>
+  </section>
+
+  <section class="container-narrow" style="padding-bottom: 64px">
+    <form id="rc" class="stack gap-16">
+      {qs.map((x, i) => (
+        <fieldset class="card rq" data-area={x.area} data-tip={x.tip}>
+          <legend class="sr-only">Question {i + 1}</legend>
+          <span class="rq-meta">{i + 1} of {qs.length} · {x.area}</span>
+          <p class="rq-q">{x.q}</p>
+          <div class="rq-opts">
+            {x.o.map((label, v) => (
+              <label class="rq-opt"><input type="radio" name={`q${i}`} value={v} required /><span>{label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="row gap-16" style="align-items: center">
+        <button type="submit" class="btn btn-primary">See my score →</button>
+        <span id="rc-left" class="muted" style="font-size: 14px">{qs.length} questions left</span>
+      </div>
+    </form>
+
+    <div id="rc-out" class="card card-dark rc-out" hidden aria-live="polite">
+      <span class="eyebrow" style="color: var(--gold)">~/ your result</span>
+      <div class="row gap-24" style="align-items: center">
+        <div class="rc-score"><span id="rc-n">0</span><small>/16</small></div>
+        <div class="stack gap-8" style="flex: 1 1 320px">
+          <h2 class="h2" id="rc-band" style="font-size: 30px; color: var(--white)"></h2>
+          <p class="body" id="rc-text"></p>
+        </div>
+      </div>
+      <div class="rc-meter" aria-hidden="true"><span id="rc-bar"></span></div>
+      <div class="stack gap-12">
+        <h3 class="h3" style="font-size: 19px; color: var(--white)">Fix these first</h3>
+        <ul id="rc-gaps" class="rc-gaps"></ul>
+      </div>
+      <div class="row gap-12" style="margin-top: 8px">
+        <a href="/microsoft-fabric/readiness-assessment" class="btn btn-primary">See the readiness assessment</a>
+        <a href="/contact" class="btn rc-ghost">Book a free 30-min call</a>
+      </div>
+      <p class="rc-small">Want the detail? Get the free <a href="/fabric-checklist" style="color: var(--gold)">25-question Fabric readiness checklist</a>. <button type="button" id="rc-reset" class="rc-link">Start again</button></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('rc') as HTMLFormElement;
+  const out = document.getElementById('rc-out')!;
+  const left = document.getElementById('rc-left')!;
+  const total = form.querySelectorAll('fieldset').length;
+  const bands = [
+    { min: 12, name: 'Ready to move', text: 'Your foundations are strong. The main job now is sizing capacity, costing the move and choosing what goes first, which is exactly what our 5-day readiness assessment delivers.' },
+    { min: 7, name: 'Nearly ready', text: 'You have good pieces in place, with a few gaps that would slow a migration or push up its cost. Fix the areas below first, or let us map them for you in the readiness assessment.' },
+    { min: 0, name: 'Foundations first', text: 'Moving to Fabric now would mostly move today’s problems to a new platform. Start with the gaps below: they will pay off whichever platform you choose.' },
+  ];
+  form.addEventListener('change', () => {
+    const answered = new Set([...form.querySelectorAll('input:checked')].map((i) => (i as HTMLInputElement).name)).size;
+    const n = total - answered;
+    left.textContent = n === 0 ? 'All answered' : `${n} question${n === 1 ? '' : 's'} left`;
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let score = 0;
+    const gaps: { area: string; tip: string; v: number }[] = [];
+    form.querySelectorAll('fieldset').forEach((fs, i) => {
+      const v = Number((form.querySelector(`input[name="q${i}"]:checked`) as HTMLInputElement).value);
+      score += v;
+      if (v < 2) gaps.push({ area: fs.dataset.area!, tip: fs.dataset.tip!, v });
+    });
+    const band = bands.find((b) => score >= b.min)!;
+    document.getElementById('rc-n')!.textContent = String(score);
+    document.getElementById('rc-band')!.textContent = band.name;
+    document.getElementById('rc-text')!.textContent = band.text;
+    (document.getElementById('rc-bar') as HTMLElement).style.width = `${(score / 16) * 100}%`;
+    const ul = document.getElementById('rc-gaps')!;
+    ul.innerHTML = '';
+    gaps.sort((a, b) => a.v - b.v).slice(0, 3).forEach((g) => {
+      const li = document.createElement('li');
+      const b = document.createElement('strong'); b.textContent = `${g.area}:`;
+      li.append(b, document.createTextNode(` ${g.tip}`));
+      ul.append(li);
+    });
+    if (!gaps.length) { const li = document.createElement('li'); li.textContent = 'No major gaps. You are in a strong position to plan the move.'; ul.append(li); }
+    form.hidden = true;
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('rc-reset')!.addEventListener('click', () => {
+    form.reset(); left.textContent = `${total} questions left`;
+    out.hidden = true; form.hidden = false; form.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rq { border: 1px solid var(--line); margin: 0; padding: 24px; gap: 12px; min-width: 0; }
+  .rq-meta { font-family: var(--mono); font-size: 12px; color: var(--gold-text); }
+  .rq-q { margin: 0; font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--ink); line-height: 1.35; }
+  .rq-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .rq-opt { position: relative; cursor: pointer; }
+  .rq-opt input { position: absolute; opacity: 0; }
+  .rq-opt span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--ink); background: var(--white); transition: border-color .15s, background .15s; }
+  .rq-opt:hover span { border-color: var(--blue); }
+  .rq-opt input:checked + span { border-color: var(--blue); background: var(--blue-soft); font-weight: 600; }
+  .rq-opt input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .rc-out { padding: 32px; gap: 20px; }
+  .rc-score { font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; color: var(--gold); }
+  .rc-score small { font-size: 24px; color: var(--on-ink-muted); }
+  .rc-meter { height: 8px; border-radius: 999px; background: var(--ink-line); overflow: hidden; }
+  .rc-meter span { display: block; height: 100%; background: var(--gold); border-radius: 999px; transition: width .6s ease; }
+  .rc-gaps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--on-ink); line-height: 1.5; }
+  .rc-gaps strong { color: var(--white); }
+  .rc-ghost { border: 1px solid rgba(255,255,255,.5); color: var(--white); background: transparent; }
+  .rc-ghost:hover { background: var(--white); color: var(--ink); }
+  .rc-small { margin: 0; font-size: 14px; color: var(--on-ink-muted); }
+  .rc-link { background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; cursor: pointer; font: inherit; }
+  @media (max-width: 560px) { .rq-opts { grid-template-columns: 1fr; } .rc-score { font-size: 56px; } }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ClientStrip from '../components/ClientStrip.astro';
+import HowWeWork from '../components/HowWeWork.astro';
 import { offers } from '../data/offers';
 import { services } from '../data/capabilities';
 import Icon from '../components/Icon.astro';
@@ -115,7 +116,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
         </a>
       ))}
     </div>
-    <p class="body muted">Also on the Microsoft stack: <a href="/microsoft-fabric/power-bi" class="link">Power BI</a> and <a href="/microsoft-fabric/purview" class="link">Microsoft Purview</a>. Not on Microsoft? See our <a href="/services" class="link">data services</a>.</p>
+    <p class="body muted">Not sure where you stand? <a href="/readiness-check" class="link">Take the 2-minute Fabric readiness check</a>. Also on the Microsoft stack: <a href="/microsoft-fabric/power-bi" class="link">Power BI</a> and <a href="/microsoft-fabric/purview" class="link">Microsoft Purview</a>. Not on Microsoft? See our <a href="/services" class="link">data services</a>.</p>
   </section>
 
   <!-- CASE STUDIES -->
@@ -144,6 +145,8 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
       </div>
     </div>
   </section>
+
+  <HowWeWork />
 
   <!-- TEAM -->
   <section class="container section row gap-48" style="align-items: flex-start">
