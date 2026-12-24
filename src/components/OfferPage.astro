@@ -38,6 +38,7 @@ import ChecklistSignup from './ChecklistSignup.astro';
         <span>Team: <strong>senior consultants only</strong></span>
       </div>
       <a href="/contact" class="btn btn-gold">Book a free call</a>
+      {o.slug === 'readiness-assessment' && <a href="/readiness-check" class="note" style="color: var(--gold); text-decoration: underline">Not sure yet? Take the free 2-minute readiness check</a>}
     </aside>
   </section>
 

@@ -9,6 +9,7 @@ const fabricActive = path.startsWith('/microsoft-fabric');
 // A message is skipped on the page it links to.
 const announcements = [
   { lead: 'Still on Power BI Premium (P SKU)?', text: "It can't be renewed, so you must move to Fabric capacity.", href: '/microsoft-fabric/migration', cta: 'See our Fabric migration offer →' },
+  { lead: 'How ready are you for Microsoft Fabric?', text: 'Get an instant score from 8 quick questions.', href: '/readiness-check', cta: 'Take the 2-minute check →' },
   { lead: 'Planning a move to Microsoft Fabric?', text: 'Score your readiness in 10 minutes with our free 25-question checklist.', href: '/fabric-checklist', cta: 'Get the free checklist →' },
 ].filter((a) => !path.startsWith(a.href));
 const nav = [
@@ -53,6 +54,7 @@ const nav = [
           <div class="dd-col" style="max-width: 220px">
             <span class="dd-title">Microsoft stack</span>
             {microsoftPages.map((m) => <a href={`/microsoft-fabric/${m.slug}`}>{m.label}</a>)}
+            <a href="/readiness-check">Free readiness check</a>
             <a href="/microsoft-fabric" class="dd-all">Microsoft Fabric overview →</a>
           </div>
         </div>

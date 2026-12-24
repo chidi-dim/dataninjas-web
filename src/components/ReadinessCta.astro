@@ -1,0 +1,23 @@
+---
+// Banner that sends visitors to the free 2-minute readiness check (/readiness-check).
+---
+<a href="/readiness-check" class="rcta">
+  <span class="rcta-score" aria-hidden="true">?<small>/16</small></span>
+  <span class="rcta-copy">
+    <span class="rcta-eyebrow">~/ free · 2 minutes · 8 questions</span>
+    <span class="rcta-title">How ready are you for Microsoft Fabric?</span>
+    <span class="rcta-text">Answer 8 quick questions and get an instant score, plus the 3 gaps to fix first.</span>
+  </span>
+  <span class="btn btn-primary rcta-btn">Take the readiness check →</span>
+</a>
+<style>
+  .rcta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; background: var(--ink); color: var(--white); border-radius: var(--radius); padding: 24px 28px; text-decoration: none; transition: transform .15s; }
+  .rcta:hover { transform: translateY(-2px); }
+  .rcta-score { font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 1; color: var(--gold); }
+  .rcta-score small { font-size: 18px; color: var(--on-ink-muted); }
+  .rcta-copy { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; }
+  .rcta-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--gold); }
+  .rcta-title { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--white); }
+  .rcta-text { font-size: 15px; color: var(--on-ink); }
+  .rcta-btn { flex: 0 0 auto; }
+</style>
