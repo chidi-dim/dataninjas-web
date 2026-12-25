@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { site } from '../data/site';
 import { offers } from '../data/offers';
 import { services, microsoftPages } from '../data/capabilities';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -63,7 +64,10 @@ const nav = [
         <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a>
       ))}
     </nav>
-    <a href="/contact" class="btn btn-primary header-cta">Book a free call</a>
+    <div class="header-end">
+      {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="header-phone">{site.phone}</a>}
+      <a href="/contact" class="btn btn-primary header-cta">Book a free call</a>
+    </div>
   </div>
 </header>
 
@@ -94,6 +98,10 @@ const nav = [
   .dd-price { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .dd-all { color: var(--blue) !important; font-weight: 600; margin-top: 6px !important; }
   @media (max-width: 640px) { .brand :global(svg) { height: 36px; width: auto; } }
+  .header-end { display: flex; align-items: center; gap: 20px; }
+  .header-phone { color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .header-phone:hover { color: var(--blue); }
+  @media (max-width: 1160px) and (min-width: 981px) { .header-phone { display: none; } }
   .header-cta { min-height: 44px; padding: 0 18px; font-size: 15px; }
   @media (max-width: 980px) {
     .nav { order: 3; width: 100%; gap: 6px 20px; }

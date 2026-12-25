@@ -6,7 +6,7 @@ export const site = {
   address: '71–75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom',
   url: 'https://dataninjas.co',
   email: 'info@dataninjas.co',
-  phone: '', // Optional: the phone number to show, e.g. '+44 20 0000 0000'
+  phone: '020 4634 4288', // Optional: the phone number to show, e.g. '+44 20 0000 0000'
   tagline: 'Data consultancy. Microsoft Fabric specialists.',
   description:
     'Data consultancy and Microsoft Fabric specialists. We migrate, model and govern data on any platform, and build AI data agents that answer questions in plain English.',

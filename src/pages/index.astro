@@ -4,7 +4,6 @@ import ClientStrip from '../components/ClientStrip.astro';
 import HowWeWork from '../components/HowWeWork.astro';
 import ReadinessCta from '../components/ReadinessCta.astro';
 import { offers } from '../data/offers';
-import { services } from '../data/capabilities';
 import Icon from '../components/Icon.astro';
 import { site, founders } from '../data/site';
 import { getCollection } from 'astro:content';
@@ -12,7 +11,13 @@ import { getCollection } from 'astro:content';
 const cases = (await getCollection('case-studies', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 2);
-const expertise = services.map((c) => ({ href: `/services/${c.slug}`, title: c.label, text: c.summary, icon: c.icon }));
+const problems = [
+  { say: 'Our reports never agree with each other', fix: 'Data warehousing', href: '/services/data-warehousing' },
+  { say: 'Someone rebuilds the same report by hand every month', fix: 'Dashboards', href: '/services/analytics-dashboards' },
+  { say: "We bought another business and can't see the whole group", fix: 'Data integration', href: '/services/data-engineering' },
+  { say: 'Our Power BI Premium agreement is ending', fix: 'Move to Microsoft Fabric', href: '/microsoft-fabric/migration' },
+  { say: 'We want to ask our data questions in plain English', fix: 'AI data agents', href: '/services/conversational-analytics' },
+];
 const trust = [
   { icon: 'compass', title: 'Data experts on any platform' },
   { icon: 'layers', title: 'Microsoft Fabric specialists' },
@@ -82,21 +87,19 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
     </div>
   </section>
 
-  <!-- EXPERTISE -->
-  <section class="container stack gap-32" style="padding-bottom: 96px">
-    <div class="row gap-16" style="justify-content: space-between; align-items: flex-end">
-      <div class="stack gap-12" style="max-width: 700px"><p class="eyebrow">~/ data services</p><h2 class="h2">End‑to‑end data expertise.</h2></div>
-      <a href="/services" class="link">All data services →</a>
+  <!-- PROBLEMS -->
+  <section class="container section row problems" style="gap: 32px 72px; padding-top: 0; align-items: flex-start">
+    <div class="stack gap-12" style="flex: 1 1 320px">
+      <p class="eyebrow">~/ data services</p>
+      <h2 class="h2">Which of these sounds like you?</h2>
+      <p class="body" style="font-size: 16px; max-width: 400px">Start with the problem. We'll tell you what it takes to fix it, on whatever platform you use.</p>
+      <a href="/services" class="link" style="margin-top: 4px">All data services →</a>
     </div>
-    <div class="grid" style="--min: 250px">
-      {expertise.map((e) => (
-        <a href={e.href} class="card exp">
-          <span class="e-ico"><Icon name={e.icon} /></span>
-          <h3 class="h3" style="font-size: 19px">{e.title}</h3>
-          <p class="body">{e.text}</p>
-        </a>
+    <ul class="problem-list">
+      {problems.map((p) => (
+        <li><a href={p.href}><span class="say">{p.say}</span><span class="link">{p.fix} →</span></a></li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <!-- OFFERS -->
@@ -185,7 +188,7 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
       </div>
       <div class="stack gap-12" style="flex: 0 1 380px">
         <a href="/contact" class="btn btn-primary" style="min-height: 56px">Book my call →</a>
-        <span style="font-size: 14px; color: var(--on-ink-muted)">Or email <a href={`mailto:${site.email}`} style="color: var(--gold)">{site.email}</a></span>
+        <span style="font-size: 14px; color: var(--on-ink-muted)">Or email <a href={`mailto:${site.email}`} style="color: var(--gold)">{site.email}</a> or ring <a href={`tel:${site.phone.replace(/\s/g, '')}`} style="color: var(--gold); white-space: nowrap">{site.phone}</a></span>
       </div>
     </div>
   </section>
@@ -226,7 +229,13 @@ const testimonial = (await getCollection('case-studies')).find((c) => c.data.quo
   .trust { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-weight: 600; font-size: 15px; }
   .trust li { display: flex; align-items: center; gap: 12px; }
   .t-ico, .e-ico { color: var(--blue); }
-  .exp:hover { border-color: var(--blue); }
+  .problem-list { flex: 1.9 1 480px; min-width: min(100%, 280px); list-style: none; margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .problem-list li + li { border-top: 1px solid var(--line); }
+  .problem-list a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; padding: 22px 28px; color: var(--ink); }
+  .problem-list a:hover { background: var(--blue-soft); }
+  .problem-list .say { flex: 1 1 320px; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.3; text-wrap: balance; }
+  .problem-list .link { color: var(--blue); }
+  @media (max-width: 640px) { .problem-list a { padding: 18px 20px; } .problem-list .say { flex-basis: 100%; font-size: 19px; } }
   .track:hover { border-color: var(--blue); }
   .card-dark.track:hover { background: var(--ink-2); }
   .why { border-top: 3px solid var(--blue); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
