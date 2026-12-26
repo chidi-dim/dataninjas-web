@@ -97,7 +97,7 @@ export const offers: Offer[] = [
     slug: 'data-agents',
     label: 'Fabric data agents',
     title: '“Talk to your data”: Fabric data agent pilot',
-    tag: '6 weeks · most popular',
+    tag: '6 weeks',
     duration: '6 weeks',
     cta: 'Start a pilot',
     summary: 'A governed Fabric data agent on one business area (sales, finance or operations), tested with real users and ready to roll out.',

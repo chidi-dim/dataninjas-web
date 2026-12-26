@@ -6,12 +6,10 @@ import { services, microsoftPages } from '../data/capabilities';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const servicesActive = path.startsWith('/services');
 const fabricActive = path.startsWith('/microsoft-fabric');
-// Messages in the dark bar at the top. They take turns every few seconds.
-// A message is skipped on the page it links to.
+// Message in the dark bar at the top. Add more and they take turns every few seconds.
+// A message is skipped on the page it links to; with none left, the bar is hidden.
 const announcements = [
   { lead: 'Still on Power BI Premium (P SKU)?', text: "It can't be renewed, so you must move to Fabric capacity.", href: '/microsoft-fabric/migration', cta: 'See our Fabric migration offer →' },
-  { lead: 'How ready are you for Microsoft Fabric?', text: 'Get an instant score from 8 quick questions.', href: '/readiness-check', cta: 'Take the 2-minute check →' },
-  { lead: 'Planning a move to Microsoft Fabric?', text: 'Score your readiness in 10 minutes with our free 25-question checklist.', href: '/fabric-checklist', cta: 'Get the free checklist →' },
 ].filter((a) => !path.startsWith(a.href));
 const nav = [
   { href: '/case-studies', label: 'Case studies' },
@@ -19,7 +17,7 @@ const nav = [
   { href: '/about', label: 'About' },
 ];
 ---
-{!servicesActive && (
+{!servicesActive && announcements.length > 0 && (
 <div class="topbar" data-rotate={announcements.length > 1 ? '' : undefined}>
   <div class="container topbar-stack">
     {announcements.map((a, i) => (
